@@ -1,6 +1,7 @@
 
 import streamlit as st
 
+# Page configuration
 st.set_page_config(
     page_title="Սովորիր անսահման",
     page_icon="🎓",
@@ -8,21 +9,24 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
+# Define pages
 Home = st.Page("home.py", title="Գլխավոր էջ", default=True)
 Chat = st.Page("in.py", title="AI օգնական")
 Ai = st.Page("bot.py", title="Bot օգնական")
 Login = st.Page("login.py", title="Մուտք")
 Register = st.Page("register.py", title="Գրանցում")
 
-pg = st.navigation(
-    [Home, Chat, Ai, Login, Register],
-    position="hidden"
-)
+pages = [Home, Chat, Ai, Login, Register]
 
+# Navigation
+pg = st.navigation(pages, position="hidden")
+
+# Custom styling
 st.markdown("""
 <style>
+
 .stApp {
-    background: #eaf6ff;
+    background-color: #eaf6ff;
 }
 
 header[data-testid="stHeader"] {
@@ -30,135 +34,94 @@ header[data-testid="stHeader"] {
 }
 
 [data-testid="stMainBlockContainer"] {
-    padding-top: 1.5rem;
+    padding-top: 1rem;
 }
 
-/* Desktop navigation */
+/* Desktop menu */
 
-.st-key-desktop_navigation {
+.desktop-menu {
     display: block;
 }
 
-.st-key-desktop_navigation [data-testid="stPageLink"] {
-    display: flex;
-    justify-content: center;
-}
-
-.st-key-desktop_navigation [data-testid="stPageLink"] a {
-    width: 100%;
-    min-width: max-content;
-    min-height: 44px;
-    padding: 10px 16px;
+[data-testid="stPageLink"] a {
     border-radius: 12px;
-    white-space: nowrap;
-    justify-content: center;
-    box-sizing: border-box;
-    transition: all .2s ease;
+    transition: all 0.2s ease;
 }
 
-.st-key-desktop_navigation [data-testid="stPageLink"] a:hover {
-    background: #d9efff;
+[data-testid="stPageLink"] a:hover {
+    background-color: #d9efff;
     border-color: #9bcce9;
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(40, 100, 150, 0.13);
 }
 
-/* Mobile navigation */
+/* Mobile menu */
 
-.st-key-mobile_navigation {
+.mobile-menu {
     display: none;
 }
 
 @media screen and (max-width: 768px) {
 
-    .st-key-desktop_navigation {
+    .desktop-menu {
         display: none !important;
     }
 
-    .st-key-mobile_navigation {
-        display: flex !important;
-        justify-content: flex-end;
-        margin-bottom: 15px;
-    }
-
-    .st-key-mobile_navigation [data-testid="stPopover"] {
-        margin-left: auto;
-    }
-
-    .st-key-mobile_navigation button {
-        border-radius: 10px;
-        background: #ffffff;
-        border: 1px solid #c6e1f3;
-        color: #123c5a;
-        font-size: 25px;
-        min-height: 45px;
-        min-width: 48px;
-    }
-
-    .st-key-mobile_navigation [data-testid="stPopoverBody"] {
-        background: white;
-        border-radius: 14px;
-        padding: 12px;
-    }
-
-    .st-key-mobile_navigation [data-testid="stPageLink"] {
-        width: 100%;
-    }
-
-    .st-key-mobile_navigation [data-testid="stPageLink"] a {
-        width: 100%;
-        padding: 12px;
-        border-radius: 9px;
-        justify-content: flex-start;
+    .mobile-menu {
+        display: block !important;
     }
 
     [data-testid="stMainBlockContainer"] {
-        padding: 1rem 1rem !important;
+        padding: 0.8rem 1rem !important;
     }
+
 }
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# Desktop navigation
+# Responsive navigation
 
-with st.container(key="desktop_navigation"):
+desktop, mobile = st.columns([8, 1])
 
-    st.write("")
+with desktop:
 
-    left, home_col, chat_col, ai_col, login_col, register_col, right = st.columns(
-        [5, 1.5, 1.5, 1.5, 1.2, 1.5, 5],
-        gap="small",
-        vertical_alignment="center"
-    )
+    st.markdown('<div class="desktop-menu">', unsafe_allow_html=True)
 
-    with home_col:
-        st.page_link(Home, label="Գլխավոր էջ")
+    columns = st.columns([1.5, 1.5, 1.5, 1, 1.5])
 
-    with chat_col:
-        st.page_link(Chat, label="AI օգնական")
+    with columns[0]:
+        st.page_link(Home, label="Գլխավոր էջ", use_container_width=True)
 
-    with ai_col:
-        st.page_link(Ai, label="Bot օգնական")
+    with columns[1]:
+        st.page_link(Chat, label="AI օգնական", use_container_width=True)
 
-    with login_col:
-        st.page_link(Login, label="Մուտք")
+    with columns[2]:
+        st.page_link(Ai, label="Bot օգնական", use_container_width=True)
 
-    with register_col:
-        st.page_link(Register, label="Գրանցում")
+    with columns[3]:
+        st.page_link(Login, label="Մուտք", use_container_width=True)
 
+    with columns[4]:
+        st.page_link(Register, label="Գրանցում", use_container_width=True)
 
-# Mobile hamburger navigation
-
-with st.container(key="mobile_navigation"):
-
-    with st.popover("☰", help="Բացել ընտրացանկը"):
-
-        st.page_link(Home, label="Գլխավոր էջ")
-        st.page_link(Chat, label="AI օգնական")
-        st.page_link(Ai, label="Bot օգնական")
-        st.page_link(Login, label="Մուտք")
-        st.page_link(Register, label="Գրանցում")
+    st.markdown('</div>', unsafe_allow_html=True)
 
 
+with mobile:
+
+    st.markdown('<div class="mobile-menu">', unsafe_allow_html=True)
+
+    with st.popover("☰", use_container_width=True):
+
+        st.page_link(Home, label="Գլխավոր էջ", use_container_width=True)
+        st.page_link(Chat, label="AI օգնական", use_container_width=True)
+        st.page_link(Ai, label="Bot օգնական", use_container_width=True)
+        st.page_link(Login, label="Մուտք", use_container_width=True)
+        st.page_link(Register, label="Գրանցում", use_container_width=True)
+
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# Run selected page
 pg.run()
