@@ -1,77 +1,93 @@
 
 import streamlit as st
+import ast
+from pathlib import Path
 
-# Page configuration
 st.set_page_config(
-    page_title="Սովորիր անսահման",
-    page_icon="🎓",
+    page_title="Եղիր կիբեռանվտանգ",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="collapsed",
 )
 
-# Define pages
-Home = st.Page("home.py", title="Գլխավոր էջ", default=True)
-Chat = st.Page("in.py", title="AI օգնական")
-Ai = st.Page("bot.py", title="Bot օգնական")
-Login = st.Page("login.py", title="Մուտք")
-Register = st.Page("register.py", title="Գրանցում")
+# --------------------------------
+# CHECK PAGE FILES FOR SYNTAX ERRORS
+# --------------------------------
 
-pages = [Home, Chat, Ai, Login, Register]
+page_files = [
+    "home.py",
+    "in.py",
+    "bot.py",
+    "login.py",
+    "register.py"
+]
 
-# Navigation
-pg = st.navigation(pages, position="hidden")
+base_dir = Path(__file__).parent
 
-# Custom styling
+for filename in page_files:
+    file_path = base_dir / filename
+
+    if not file_path.exists():
+        st.error(f"Ֆայլը չի գտնվել՝ {filename}")
+        st.stop()
+
+    try:
+        source = file_path.read_text(encoding="utf-8")
+        ast.parse(source, filename=filename)
+
+    except SyntaxError as error:
+        st.error(f"Python-ի շարահյուսական սխալ՝ {filename}")
+        st.code(
+            f"Տող՝ {error.lineno}\n"
+            f"Սյունակ՝ {error.offset}\n"
+            f"Սխալ՝ {error.msg}\n"
+            f"Կոդ՝ {error.text or ''}"
+        )
+        st.stop()
+
+
+# --------------------------------
+# PAGES
+# --------------------------------
+
+home = st.Page("home.py", title="Գլխավոր էջ", default=True)
+ai = st.Page("in.py", title="AI օգնական")
+bot = st.Page("bot.py", title="Bot օգնական")
+login = st.Page("login.py", title="Մուտք")
+register = st.Page("register.py", title="Գրանցում")
+
+pg = st.navigation(
+    [home, ai, bot, login, register],
+    position="hidden"
+)
+
+
+# --------------------------------
+# RESPONSIVE NAVBAR CSS
+# --------------------------------
+
 st.markdown("""
 <style>
 
-.stApp {
-    background-color: #eaf6ff;
+/* Hide mobile menu on desktop */
+.st-key-mobile_navigation {
+    display: none !important;
 }
 
-header[data-testid="stHeader"] {
-    display: none;
+/* Desktop navigation */
+.st-key-desktop_navigation {
+    display: block !important;
 }
 
-[data-testid="stMainBlockContainer"] {
-    padding-top: 1rem;
-}
-
-/* Desktop menu */
-
-.desktop-menu {
-    display: block;
-}
-
-[data-testid="stPageLink"] a {
-    border-radius: 12px;
-    transition: all 0.2s ease;
-}
-
-[data-testid="stPageLink"] a:hover {
-    background-color: #d9efff;
-    border-color: #9bcce9;
-    transform: translateY(-2px);
-}
-
-/* Mobile menu */
-
-.mobile-menu {
-    display: none;
-}
-
+/* Mobile navigation */
 @media screen and (max-width: 768px) {
 
-    .desktop-menu {
+    .st-key-desktop_navigation {
         display: none !important;
     }
 
-    .mobile-menu {
+    .st-key-mobile_navigation {
         display: block !important;
-    }
-
-    [data-testid="stMainBlockContainer"] {
-        padding: 0.8rem 1rem !important;
+        width: 100%;
     }
 
 }
@@ -80,48 +96,50 @@ header[data-testid="stHeader"] {
 """, unsafe_allow_html=True)
 
 
-# Responsive navigation
+# --------------------------------
+# DESKTOP NAVBAR
+# --------------------------------
 
-desktop, mobile = st.columns([8, 1])
+with st.container(key="desktop_navigation"):
 
-with desktop:
+    col1, col2, col3, col4, col5 = st.columns(
+        [1.3, 1.3, 1.3, 1, 1.3],
+        gap="small"
+    )
 
-    st.markdown('<div class="desktop-menu">', unsafe_allow_html=True)
+    with col1:
+        st.page_link(home, label="Գլխավոր էջ")
 
-    columns = st.columns([1.5, 1.5, 1.5, 1, 1.5])
+    with col2:
+        st.page_link(ai, label="AI օգնական")
 
-    with columns[0]:
-        st.page_link(Home, label="Գլխավոր էջ", use_container_width=True)
+    with col3:
+        st.page_link(bot, label="Bot օգնական")
 
-    with columns[1]:
-        st.page_link(Chat, label="AI օգնական", use_container_width=True)
+    with col4:
+        st.page_link(login, label="Մուտք")
 
-    with columns[2]:
-        st.page_link(Ai, label="Bot օգնական", use_container_width=True)
-
-    with columns[3]:
-        st.page_link(Login, label="Մուտք", use_container_width=True)
-
-    with columns[4]:
-        st.page_link(Register, label="Գրանցում", use_container_width=True)
-
-    st.markdown('</div>', unsafe_allow_html=True)
-
-
-with mobile:
-
-    st.markdown('<div class="mobile-menu">', unsafe_allow_html=True)
-
-    with st.popover("☰", use_container_width=True):
-
-        st.page_link(Home, label="Գլխավոր էջ", use_container_width=True)
-        st.page_link(Chat, label="AI օգնական", use_container_width=True)
-        st.page_link(Ai, label="Bot օգնական", use_container_width=True)
-        st.page_link(Login, label="Մուտք", use_container_width=True)
-        st.page_link(Register, label="Գրանցում", use_container_width=True)
-
-    st.markdown('</div>', unsafe_allow_html=True)
+    with col5:
+        st.page_link(register, label="Գրանցում")
 
 
-# Run selected page
+# --------------------------------
+# MOBILE NAVBAR
+# --------------------------------
+
+with st.container(key="mobile_navigation"):
+
+    with st.popover("☰", use_container_width=False):
+
+        st.page_link(home, label="Գլխավոր էջ")
+        st.page_link(ai, label="AI օգնական")
+        st.page_link(bot, label="Bot օգնական")
+        st.page_link(login, label="Մուտք")
+        st.page_link(register, label="Գրանցում")
+
+
+# --------------------------------
+# RUN SELECTED PAGE
+# --------------------------------
+
 pg.run()
