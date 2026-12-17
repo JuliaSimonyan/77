@@ -2,12 +2,7 @@
 import streamlit as st
 import re
 
-# ---------------- PAGE CONFIG ----------------
-st.set_page_config(
-    page_title="Գրանցում | ԿիբերՊաշտպան",
-    page_icon="💻",
-    layout="centered"
-)
+# ---------------- PAGE CONFIG ---------------
 
 # ---------------- CUSTOM CSS ----------------
 st.markdown("""
@@ -263,7 +258,7 @@ if submitted:
 # ---------------- FOOTER ----------------
 st.markdown("""
 <div class="register-footer">
-    © 2026 <span>ԿիբերՊաշտպան</span> |
+    © 2026 <span>ԿիբերՊաշտպանել/<span
     Ձեր թվային անվտանգությունը՝ մեր առաջնահերթությունն է։
 </div>
 """, unsafe_allow_html=True)
