@@ -9,7 +9,7 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 .st-emotion-cache-1rndm00{
-color 2.white
+color: 2.white.;
 
 
 }
