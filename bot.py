@@ -1,10 +1,14 @@
 
+
 import streamlit as st
 
 
 # ---------------- CSS ----------------
 st.markdown("""
 <style>
+
+.st-emotion-cache-r6kf2v {
+max-width:1050px !important;}
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
 * {
@@ -92,19 +96,6 @@ h1, h2, h3, p, span {
     font-size: 13px;
 }
 
-/* HERO */
-.hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-    padding: 85px 10px;
-    border-bottom: 1px solid rgba(46, 204, 113, 0.12);
-}
-
-.hero-content {
-    flex: 1;
-}
 
 .badge {
     display: inline-block;
@@ -141,6 +132,7 @@ h1, h2, h3, p, span {
     color: #2ecc71;
     text-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
 }
+
 
 .hero-description {
     color: #a8b8ad;
@@ -230,7 +222,7 @@ h1, h2, h3, p, span {
 
 .section-head {
     text-align: center;
-    max-width: 750px;
+    max-width: 1050px;
     margin: 0 auto 45px;
 }
 
@@ -311,14 +303,56 @@ h1, h2, h3, p, span {
     border-radius: 18px;
     transition: 0.3s;
 }
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 45px;
+    padding: 65px 10px;
+    border-bottom: 1px solid rgba(46, 204, 113, 0.12);
+}
+
+.hero-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-note {
+    width: 100%;
+    max-width: 460px;
+    height: 340px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    background: #10251a;
+    box-shadow: 0 15px 45px rgba(46, 204, 113, 0.12);
+}
+
+.hero-note img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 24px;
+}
+.st-emotion-cache-pkbazv {
+color: white;}
 
 .feature:hover {
     transform: translateY(-7px);
     border-color: #2ecc71;
     box-shadow: 0 10px 35px rgba(46, 204, 113, 0.12);
 }
-
+.feature-icon img {
+width: 100%;}
 .feature-icon {
+width: 350px;
     font-size: 35px;
     margin-bottom: 15px;
 }
@@ -435,6 +469,7 @@ st.html("""
 st.html("""
 <section class="hero">
 
+    <!-- LEFT SIDE: TEXT -->
     <div class="hero-content">
 
         <div class="badge">
@@ -454,36 +489,22 @@ st.html("""
             առաջին քայլը սկսվում է այստեղ։
         </p>
 
-        <div class="hero-note">
-            ✦ Ուժեղ գաղտնաբառեր՝ ավելի ապահով հաշիվների համար
-        </div>
-
         <a href="https://t.me/aipassword_bot"
            target="_blank"
            class="bot-button">
-           ✈ Բացել Telegram բոտը
+            ✈ Բացել Telegram բոտը
         </a>
 
     </div>
 
-    <div class="visual">
+    <!-- RIGHT SIDE: IMAGE -->
+    <div class="hero-note">
+        <img src="https://i.pinimg.com/736x/b9/0a/b2/b90ab2bda22c4cbf26735030bcba1ee7.jpg">
+    </div>
 
-        <div class="halo"></div>
-
-        <svg class="shield-svg"
-             viewBox="0 0 220 250"
-             fill="none"
-             xmlns="http://www.w3.org/2000/svg">
-
-            <defs>
-                <linearGradient id="shieldGrad"
-                    x1="28" y1="20" x2="190" y2="230"
-                    gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#8CFFCA"/>
-                    <stop offset=".5" stop-color="#35D98E"/>
-                    <stop offset="1" stop-color="#087A50"/>
-                </linearGradient>
-            </defs>
+</section>
+      
+    </div>
 
             <path d="M110 10 197 43v61c0 57-36 101-87 130-51-29-87-73-87-130V43l87-33Z"
                 fill="#0D2B20"
@@ -508,10 +529,6 @@ st.html("""
                 stroke-width="1.5"/>
 
         </svg>
-
-        <div class="floating-icon lock">🔒</div>
-        <div class="floating-icon key">🔑</div>
-
     </div>
 
 </section>
@@ -599,7 +616,7 @@ st.html("""
     <div class="features">
 
         <div class="feature">
-            <div class="feature-icon">🔑</div>
+            <div class="feature-icon"> <img src="https://v1.padlet.pics/3/image.webp?t=c_limit%2Cdpr_1%2Ch_768%2Cw_1376&url=https%3A%2F%2Fu1.padletusercontent.com%2Fuploads%2Fpadlet-uploads-usc1%2F6801601751%2F09f60c368a3b7e9105bdb53fe27aaf14%2Fimage.png%3Fexpiry_token%3D5WaHZRdGG3LkUVQGy3SZ-zdRtq89aJeottSBaF_Hii8dmxJqYDvE2-MDbblcM-ZrVekXW99RReKkJFIoMoKio9ItVdh0QWdzcSp9YgUxAAJMICPHDnjBfre5BAmKkXgTfAhK4l2AExx3QJgd3tdZ56w8LTltnVBAuWZzVFhGtXVzO5L1LptatxpkhebqggWEXbPxQZQ9WvsIc4nYMx4Zbw%3D%3D"></div>
             <h3>Ուժեղ գաղտնաբառեր</h3>
             <p>
                 Ստեղծիր բարդ համադրություններ,
@@ -608,7 +625,7 @@ st.html("""
         </div>
 
         <div class="feature">
-            <div class="feature-icon">⚙️</div>
+            <div class="feature-icon"> <img src="https://v1.padlet.pics/3/image.webp?t=c_limit%2Cdpr_1%2Ch_768%2Cw_1408&url=https%3A%2F%2Fu1.padletusercontent.com%2Fuploads%2Fpadlet-uploads-usc1%2F6801601751%2F7f87bfcdb231dae5f5d82469383dce06%2Fimage.png%3Fexpiry_token%3D5WaHZRdGG3LkUVQGy3SZ-zdRtq89aJeottSBaF_Hii8dmxJqYDvE2-MDbblcM-ZrVekXW99RReKkJFIoMoKio9ItVdh0QWdzcSp9YgUxAALacpMjlJ4UAjkSKsB3Othrg2xlGVOhHAgSGPa7ndWJKw_j1QOq6woiEXB7myvjby1duMAM5LdYfw77zs00NN1cXVFR8u-D0movendS0FkznQ%3D%3D"></div>
             <h3>Անհատական ընտրություն</h3>
             <p>
                 Ընտրիր գաղտնաբառի երկարությունն
@@ -617,7 +634,7 @@ st.html("""
         </div>
 
         <div class="feature">
-            <div class="feature-icon">🔐</div>
+            <div class="feature-icon"> <img src="https://v1.padlet.pics/3/image.webp?t=c_limit%2Cdpr_1%2Ch_768%2Cw_1408&url=https%3A%2F%2Fu1.padletusercontent.com%2Fuploads%2Fpadlet-uploads-usc1%2F6801601751%2F1e4ceae7885a015ac7e27bcc1fc869de%2Fimage.png%3Fexpiry_token%3D5WaHZRdGG3LkUVQGy3SZ-zdRtq89aJeottSBaF_Hii8dmxJqYDvE2-MDbblcM-ZrVekXW99RReKkJFIoMoKio9ItVdh0QWdzcSp9YgUxAAI75k7Bv_5HspVPmFMQL3hrgVFAzKouEup0RSQCiWrEUDeZelew_Dg0cQddVZ0Wf6Y4RbOJ1XkM170r7sSWYnyX9Aoke32tuVlG6G8ULnhdVg%3D%3D"></div>
             <h3>Տարբեր նշաններ</h3>
             <p>
                 Համադրիր մեծատառեր, փոքրատառեր,
@@ -671,3 +688,5 @@ st.html("""
 
 </div>
 """)
+
+    

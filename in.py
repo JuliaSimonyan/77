@@ -17,7 +17,8 @@ if "questions" not in st.session_state:
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
-
+.st-emotion-cache-pkbazv {
+color: white;}
 :root {
     --green: #39ff88;
     --green-dark: #13b85e;
@@ -223,21 +224,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-
-# ---------------- MAIN CARD ----------------
-st.markdown('<div class="main-card">', unsafe_allow_html=True)
-
-st.markdown(
-    "<h2 style='text-align:center;'>Տուր քո հարցը</h2>",
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    "<p style='text-align:center; color:#a3b8aa;'>"
-    "Գրիր քո հարցը ստորև։"
-    "</p>",
-    unsafe_allow_html=True
-)
 
 # ---------------- QUESTION FORM ----------------
 with st.form("question_form", clear_on_submit=True):

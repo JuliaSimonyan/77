@@ -21,7 +21,8 @@ st.markdown("""
     color: #e8f5e9;
     font-family: 'Montserrat', sans-serif;
 }
-
+.st-emotion-cache-pkbazv {
+color: white;}
 /* Hide Streamlit default header */
 header[data-testid="stHeader"] {
     background: transparent;
@@ -33,7 +34,7 @@ header[data-testid="stHeader"] {
 
 /* Main container */
 .block-container {
-    max-width: 1150px;
+    max-width: 1300px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }

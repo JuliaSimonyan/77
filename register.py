@@ -21,7 +21,8 @@ st.markdown("""
     color: #e8f5e9;
     font-family: 'Montserrat', sans-serif;
 }
-
+.st-emotion-cache-pkbazv {
+color: white;}
 header[data-testid="stHeader"] {
     background: transparent;
 }

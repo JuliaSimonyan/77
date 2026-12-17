@@ -1,13 +1,19 @@
 import streamlit as st
 import streamlit.components.v1 as components
 
+st.set_page_config(
+    page_title="ԱՆՎՏԱՆԳ ԳՈՏԻ | COAF SMART",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
 st.markdown(
     """
     <style>
         html, body, [data-testid="stAppViewContainer"], .stApp {
             margin: 0;
             padding: 0;
-            background: #071827;
+            background: #eeeedf;
         }
         [data-testid="stHeader"],
         [data-testid="stToolbar"],
@@ -36,427 +42,688 @@ website_html = r"""
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Եղիր կիբեռանվտանգ | COAF SMART</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap');
+<title>ԱՆՎՏԱՆԳ ԳՈՏԻ | COAF SMART</title>
 
+<style>
 :root {
-    --navy: #071827;
-    --blue: #0c3d5d;
-    --cyan: #66d9f2;
-    --cream: #f2f3e9;
-    --ink: #102333;
-    --muted: #547080;
+    --ink: #071522;
+    --navy: #061b2b;
+    --blue: #1267d5;
+    --cyan: #70e2f2;
+    --cream: #f1f0e5;
+    --white: #ffffff;
 }
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
+
 body {
-    font-family: 'Noto Sans Armenian', Arial, sans-serif;
+    font-family: Arial, sans-serif;
     background: var(--cream);
     color: var(--ink);
 }
+
 section {
     width: 100%;
     min-height: 100vh;
     position: relative;
     overflow: hidden;
 }
+
 nav {
     position: absolute;
     top: 28px;
-    right: 6%;
-    z-index: 10;
+    right: 5%;
+    z-index: 5;
     display: flex;
-    gap: 28px;
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 30px);
 }
+
 nav a {
-    color: #eafaff;
+    color: var(--white);
     text-decoration: none;
-    font-size: 14px;
     font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .5px;
     transition: color .2s ease;
 }
+
 nav a:hover {
     color: var(--cyan);
 }
+
 .home {
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at 78% 48%, rgba(36, 145, 190, .24), transparent 28%),
-        linear-gradient(125deg, #061522 0%, #0a3550 55%, #071827 100%);
-    color: #f4f7f2;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-    padding: 110px 9% 80px;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 90px;
+    color: var(--cream);
+    background:
+        linear-gradient(
+            115deg,
+            rgba(2, 15, 27, .96),
+            rgba(4, 47, 72, .84)
+        ),
+        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=85')
+        center/cover;
 }
-.home-copy {
-    max-width: 760px;
-    position: relative;
-    z-index: 1;
+
+.home-content {
+    max-width: 1100px;
 }
-.eyebrow {
-    display: inline-block;
+
+.home .small {
+    margin-bottom: 28px;
     color: var(--cyan);
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 25px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
 }
+
 .home h1 {
-    font-size: clamp(42px, 6.4vw, 88px);
-    line-height: 1.18;
-    font-weight: 900;
+    font-size: clamp(42px, 8vw, 108px);
+    line-height: 1.08;
     letter-spacing: -2px;
 }
+
 .home p {
-    max-width: 610px;
-    color: #c4e7f1;
-    font-size: clamp(17px, 1.6vw, 21px);
-    line-height: 1.8;
     margin-top: 28px;
-}
-.home-image {
-    width: min(39%, 480px);
-    min-width: 280px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 36px;
-    border: 1px solid rgba(132, 226, 250, .4);
-    box-shadow: 0 25px 80px rgba(0, 0, 0, .35);
-}
-.scroll {
-    position: absolute;
-    bottom: 30px;
-    left: 9%;
-    color: #a8dbe9;
-    font-size: 13px;
-    font-weight: 600;
-}
-.about {
-    background: #dce8f5;
-    padding: 95px 9%;
-}
-.section-kicker {
-    color: #17628b;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 1.6px;
-    margin-bottom: 14px;
-}
-.about h2, .safe h2 {
-    font-size: clamp(36px, 5vw, 65px);
-    line-height: 1.2;
-    font-weight: 900;
-}
-.about-content {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: clamp(35px, 7vw, 100px);
-    align-items: center;
-    margin-top: 55px;
-}
-.about-text {
-    font-size: clamp(18px, 1.8vw, 24px);
-    line-height: 1.9;
-    color: #203d51;
-}
-.topic-list {
-    display: grid;
-    gap: 14px;
-}
-.topic {
-    padding: 19px 22px;
-    border-radius: 16px;
-    background: rgba(255,255,255,.72);
-    border: 1px solid rgba(18, 83, 122, .12);
-    color: #173d58;
-    font-size: 16px;
-    line-height: 1.6;
+    color: var(--cyan);
+    font-size: clamp(14px, 2vw, 21px);
+    letter-spacing: 3px;
     font-weight: 700;
-    box-shadow: 0 8px 25px rgba(25, 69, 97, .06);
 }
-.cyber {
-    background: #f5f5ec;
-    padding: 95px 8%;
+
+.home .scroll {
+    position: absolute;
+    bottom: 32px;
+    color: rgba(255,255,255,.75);
+    font-size: 12px;
+    letter-spacing: 2px;
 }
-.cyber-heading {
-    max-width: 800px;
-    margin-bottom: 55px;
+
+.about {
+    padding: 90px 7%;
+    background: #5d7ff0;
+    color: #071b40;
 }
-.cyber-heading h2 {
-    font-size: clamp(36px, 5vw, 66px);
-    line-height: 1.2;
-    font-weight: 900;
-    color: #102c40;
+
+.about h1 {
+    text-align: center;
+    margin-bottom: 65px;
+    color: #071b40;
+    font-size: clamp(40px, 6vw, 72px);
 }
-.cyber-heading p {
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.8;
-    margin-top: 18px;
-}
-.cyber-layout {
+
+.about-content {
+    max-width: 1300px;
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: .85fr 1.15fr;
-    gap: 45px;
-    align-items: stretch;
+    grid-template-columns: 1.15fr .85fr;
+    gap: clamp(35px, 6vw, 90px);
+    align-items: center;
 }
-.image-stack {
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    gap: 18px;
+
+.about-text {
+    font-size: clamp(21px, 2.3vw, 31px);
+    line-height: 1.55;
 }
-.image-stack img {
-    width: 100%;
-    height: 245px;
-    object-fit: cover;
+
+.about-list {
+    padding: 30px 34px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.3);
     border-radius: 22px;
-    box-shadow: 0 15px 35px rgba(14, 43, 61, .14);
+    color: #102d68;
+    font-size: clamp(17px, 1.7vw, 23px);
+    font-weight: 700;
+    line-height: 1.45;
 }
+
+.about-list p {
+    margin: 0 0 20px;
+}
+
+.about-list p:last-child {
+    margin-bottom: 0;
+}
+
+.cyber {
+    min-height: 100vh;
+    padding: 90px 6%;
+    display: grid;
+    grid-template-columns:
+        minmax(220px, .8fr)
+        minmax(280px, 1.05fr)
+        minmax(300px, 1.15fr);
+    gap: clamp(24px, 3vw, 48px);
+    align-items: center;
+    background:
+        linear-gradient(
+            145deg,
+            #dce7ff 0%,
+            #f1f0e5 58%,
+            #e4edff 100%
+        );
+}
+
+.cyber-title {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+}
+
+.cyber-title h1 {
+    font-size: clamp(38px, 4.4vw, 66px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(230px, 1fr));
+    gap: 22px;
+    align-self: stretch;
+    min-height: 560px;
+}
+
+.image-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 230px;
+    border-radius: 22px;
+    background: #092c4c;
+    box-shadow: 0 16px 35px rgba(5, 35, 75, .16);
+}
+
+.image-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+
+.image-card:hover img {
+    transform: scale(1.045);
+}
+
+.image-card::after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(
+        transparent,
+        rgba(2, 15, 31, .78)
+    );
+}
+
+.image-caption {
+    position: absolute;
+    z-index: 1;
+    left: 22px;
+    right: 18px;
+    bottom: 20px;
+    color: white;
+    font-size: 19px;
+    font-weight: 700;
+}
+
 .info-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 17px;
+    gap: 18px;
+    align-content: center;
 }
+
 .info-card {
-    background: #fff;
-    border: 1px solid #e2e8e6;
+    min-height: 235px;
+    padding: 24px 21px;
     border-radius: 20px;
-    padding: 25px 23px;
-    min-height: 205px;
-    box-shadow: 0 12px 30px rgba(22, 54, 70, .06);
+    background: rgba(255,255,255,.83);
+    border: 1px solid rgba(18, 103, 213, .12);
+    box-shadow: 0 12px 28px rgba(20, 55, 105, .08);
+    transition: transform .25s ease, box-shadow .25s ease;
 }
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(20, 55, 105, .14);
+}
+
 .number {
     width: 38px;
     height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-bottom: 18px;
     border-radius: 12px;
-    background: #0c5278;
+    background: #0d4da5;
     color: white;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 800;
-    margin-bottom: 17px;
 }
-.info-card h3 {
-    font-size: 18px;
-    line-height: 1.45;
-    color: #123b55;
-    margin-bottom: 10px;
+
+.info-card h2 {
+    margin-bottom: 11px;
+    color: #0b356c;
+    font-size: 17px;
+    line-height: 1.3;
 }
+
 .info-card p {
+    color: #34465d;
     font-size: 14px;
-    line-height: 1.8;
-    color: #597080;
+    line-height: 1.55;
 }
+
 .safe {
-    min-height: 90vh;
-    background: linear-gradient(135deg, #071827, #0a3c59);
-    color: #f4f7f2;
-    padding: 90px 9% 115px;
+    padding: 65px 6% 100px;
+    background: var(--cream);
+}
+
+.address {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-wrap: wrap;
+    gap: 55px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.8;
 }
-.safe-content {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 60px;
-    align-items: center;
+
+.address-block {
+    min-width: 230px;
 }
-.safe .section-kicker {
-    color: var(--cyan);
+
+.address-title {
+    display: block;
+    margin-bottom: 8px;
+    color: #0d4da5;
+    letter-spacing: 1px;
 }
-.safe h2 {
-    max-width: 750px;
+
+.shield {
+    width: min(390px, 38vw);
+    height: 300px;
+    margin: 50px 0 0 auto;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #061b2b;
+    box-shadow: 0 18px 40px rgba(5, 35, 75, .18);
 }
-.safe p {
-    max-width: 680px;
-    color: #c4dce5;
-    font-size: 18px;
-    line-height: 1.9;
-    margin-top: 25px;
-}
-.safe-image {
+
+.shield img {
+    display: block;
     width: 100%;
-    max-height: 390px;
+    height: 100%;
     object-fit: cover;
-    border-radius: 28px;
-    border: 1px solid rgba(132, 226, 250, .3);
 }
-.final-line {
-    margin-top: 65px;
-    padding-top: 28px;
-    border-top: 1px solid rgba(220, 245, 255, .2);
-    color: #75dff5;
-    font-size: clamp(26px, 4vw, 48px);
-    font-weight: 900;
+
+.safe h2 {
+    max-width: 850px;
+    margin-top: 42px;
+    font-size: clamp(25px, 3.7vw, 54px);
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.safe h3 {
+    margin-top: 115px;
     text-align: center;
+    color: #0d4da5;
+    font-size: clamp(24px, 4vw, 52px);
+    letter-spacing: 7px;
 }
+
+.safe h1 {
+    margin-top: 12px;
+    text-align: center;
+    font-size: clamp(45px, 9vw, 125px);
+    line-height: 1;
+    letter-spacing: -5px;
+    color: #061b2b;
+}
+
 footer {
     position: absolute;
     bottom: 22px;
-    left: 9%;
-    right: 9%;
-    color: #a9c8d5;
-    font-size: 12px;
-    line-height: 1.7;
-    text-align: center;
+    left: 6%;
+    right: 6%;
+    color: #526071;
+    font-size: 13px;
+    line-height: 1.6;
 }
-@media (max-width: 850px) {
-    nav {
-        position: relative;
-        top: auto;
-        right: auto;
-        justify-content: center;
-        flex-wrap: wrap;
-        padding: 22px 18px;
-        gap: 16px 22px;
-        background: #071827;
-    }
-    .home {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 65px 7% 90px;
-        gap: 35px;
-    }
-    .home-image {
-        width: 100%;
-        max-width: 520px;
-        min-width: 0;
-        align-self: center;
-    }
-    .scroll {
-        left: 7%;
-    }
-    .about, .cyber, .safe {
-        padding: 70px 7%;
-    }
-    .about-content, .cyber-layout, .safe-content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-    .image-stack {
+
+@media (max-width: 1050px) {
+    .cyber {
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
+        padding: 75px 5%;
     }
-    .image-stack img {
-        height: 190px;
+
+    .cyber-title {
+        grid-column: 1 / -1;
     }
-}
-@media (max-width: 560px) {
-    .home h1 {
-        letter-spacing: -1px;
+
+    .cyber-title h1 br {
+        display: none;
     }
+
+    .image-grid {
+        min-height: 520px;
+    }
+
     .info-grid {
         grid-template-columns: 1fr;
     }
-    .image-stack {
+
+    .info-card {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    section {
+        min-height: auto;
+    }
+
+    .home {
+        min-height: 100vh;
+        padding-top: 150px;
+    }
+
+    nav {
+        top: 20px;
+        left: 15px;
+        right: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .home .small {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .home h1 {
+        letter-spacing: -1px;
+    }
+
+    .home p {
+        letter-spacing: 1.5px;
+    }
+
+    .about {
+        padding: 65px 7%;
+    }
+
+    .about h1 {
+        margin-bottom: 35px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .about-list {
+        padding: 24px;
+    }
+
+    .cyber {
+        grid-template-columns: 1fr;
+        padding: 65px 6%;
+        gap: 25px;
+    }
+
+    .cyber-title {
+        grid-column: auto;
+    }
+
+    .cyber-title h1 {
+        font-size: 42px;
+    }
+
+    .image-grid {
+        min-height: 0;
+        grid-template-rows: repeat(2, 230px);
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .info-card {
+        padding: 18px 15px;
+    }
+
+    .info-card h2 {
+        font-size: 15px;
+    }
+
+    .info-card p {
+        font-size: 13px;
+    }
+
+    .safe {
+        padding: 55px 7% 95px;
+    }
+
+    .address {
+        gap: 25px;
+        font-size: 13px;
+    }
+
+    .shield {
+        width: 100%;
+        height: 220px;
+        margin: 35px 0 0;
+    }
+
+    .safe h2 {
+        margin-top: 35px;
+    }
+
+    .safe h3 {
+        margin-top: 65px;
+        letter-spacing: 4px;
+    }
+
+    .safe h1 {
+        letter-spacing: -2px;
+    }
+
+    footer {
+        position: relative;
+        display: block;
+        margin-top: 45px;
+        left: auto;
+        right: auto;
+        bottom: auto;
+    }
+}
+
+@media (max-width: 420px) {
+    .info-grid {
         grid-template-columns: 1fr;
     }
-    .image-stack img {
-        height: 220px;
-    }
-    .topic {
-        font-size: 14px;
-    }
-    footer {
-        left: 7%;
-        right: 7%;
+
+    .info-card {
+        min-height: 0;
     }
 }
 </style>
 </head>
+
 <body>
 
-<nav>
-    <a href="#home">Գլխավոր</a>
-    <a href="#about">Մեր մասին</a>
-    <a href="#cyber">Կիբեռանվտանգություն</a>
-    <a href="#safe">Անվտանգության գոտի</a>
-</nav>
-
 <section class="home" id="home">
-    <div class="home-copy">
-        <span class="eyebrow">COAF SMART · ԾՐԱԳՐԱՎՈՐՈՒՄ 77</span>
+   
+
+    <div class="home-content">
+        <div class="small">
+            COAF SMART | ԾՐԱԳՐԱՎՈՐՄԱՆ 77 ԽՈՒՄԲ
+        </div>
+
         <h1>ԵՂԻ՛Ր ԿԻԲԵՌԱՆՎՏԱՆԳ</h1>
-        <p>Սովորի՛ր ճանաչել թվային վտանգները, պաշտպանել անձնական տվյալներդ և անվտանգ գործել համացանցում։</p>
+
+        <p>ԿԻԲԵՌԱՆՎՏԱՆԳՈՒԹՅԱՆ ԾՐԱԳԻՐ</p>
     </div>
-    <img class="home-image" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=85" alt="Թվային անվտանգության թեմայով պատկեր">
-    <div class="scroll">Շարունակիր ներքև՝ ավելին իմանալու համար</div>
+
+    <div class="scroll">
+       ՍԵՂՄԻՐ ՝ ԲԱՑԱՀԱՅՏԵԼՈՒ ՀԱՄԱՐ
+    </div>
 </section>
 
 <section class="about" id="about">
-    <div class="section-kicker">ՄԵՐ ՆՊԱՏԱԿԸ</div>
-    <h2>ՄԵՐ ՄԱՍԻՆ</h2>
+    <h1>ՄԵՐ ՄԱՍԻՆ</h1>
+
     <div class="about-content">
         <div class="about-text">
-            Մենք COAF SMART կենտրոնի Ծրագրավորման 77 խմբի աշակերտներն ենք։ Մեր նպատակն է նպաստել ավելի ապահով թվային միջավայրի ձևավորմանը՝ սովորեցնելով ճանաչել կիբեռվտանգները, պաշտպանել անձնական տվյալները և պատասխանատու վարք դրսևորել համացանցում։
+            Մենք COAF SMART կենտրոնի Ծրագրավորման 77 խմբի
+            աշակերտներն ենք։ Մեր նպատակն է ստեղծել ապահով
+            թվային միջավայր բոլորի համար՝ սովորեցնելով
+            պաշտպանվել կիբեռհանցագործություններից,
+            խաբեություններից և համակարգչային վտանգներից։
         </div>
-        <div class="topic-list">
-            <div class="topic">Կիբեռբուլինգ․ ինչպես ճանաչել և կանխել առցանց հետապնդումը։</div>
-            <div class="topic">Ֆիշինգ․ ինչպես տարբերել կեղծ նամակներն ու հղումները։</div>
-            <div class="topic">Վնասակար ծրագրեր․ ինչպես խուսափել թվային սպառնալիքներից։</div>
-            <div class="topic">Անձնական տվյալներ․ ինչպես ստեղծել և պահպանել անվտանգ գաղտնաբառեր։</div>
+
+        <div class="about-list">
+            <p>1. Կիբերբուլինգ․ ինչպես ճանաչել և կանխել այն։</p>
+            <p>2. Ֆիշինգ․ ինչպես տարբերել կեղծ հղումներն ու նամակները։</p>
+            <p>3. Վիրուսներ և վնասակար ծրագրեր․ ինչպես պաշտպանվել։</p>
+            <p>4. Անձնական տվյալներ․ ինչպես ապահով պահել գաղտնաբառերը։</p>
         </div>
     </div>
 </section>
 
 <section class="cyber" id="cyber">
-    <div class="cyber-heading">
-        <div class="section-kicker">ԻՄԱՑԻ՛Ր ԵՎ ՊԱՇՏՊԱՆՎԻ՛Ր</div>
-        <h2>Ի՞ՆՉ Է ԿԻԲԵՌԱՆՎՏԱՆԳՈՒԹՅՈՒՆԸ</h2>
-        <p>Կիբեռանվտանգությունը թվային սարքերի, հաշիվների և անձնական տվյալների պաշտպանությունն է առցանց սպառնալիքներից։</p>
+    <div class="cyber-title">
+        <h1>
+            Ի՞ՆՉ Է<br>
+            ԿԻԲԵՌ<br>
+            ԱՆՎՏԱՆԳՈՒԹՅՈՒՆԸ
+        </h1>
     </div>
-    <div class="cyber-layout">
-        <div class="image-stack">
-            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85" alt="Անձնական տվյալների պաշտպանություն">
-            <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=900&q=85" alt="Թվային անվտանգություն">
+
+    <div class="image-grid">
+        <div class="image-card">
+            <img
+                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=85"
+                alt="Թվային անվտանգության պատկեր"
+            >
+            <div class="image-caption">
+                Թվային անվտանգություն
+            </div>
         </div>
-        <div class="info-grid">
-            <article class="info-card">
-                <div class="number">1</div>
-                <h3>Կիբեռհարձակումներ և վնասակար ծրագրեր</h3>
-                <p>Ծանոթացիր տարածված սպառնալիքներին և սովորիր ճանաչել կասկածելի հղումներն ու հաղորդագրությունները։</p>
-            </article>
-            <article class="info-card">
-                <div class="number">2</div>
-                <h3>Անձնական տվյալների պաշտպանություն</h3>
-                <p>Օգտագործիր ուժեղ գաղտնաբառեր, միացրու երկքայլ հաստատումը և ուշադիր եղիր սոցիալական ցանցերում։</p>
-            </article>
-            <article class="info-card">
-                <div class="number">3</div>
-                <h3>Անվտանգության գործիքներ</h3>
-                <p>Իմացիր հակավիրուսային ծրագրերի, գաղտնաբառերի կառավարիչների և անվտանգ կապի գործիքների մասին։</p>
-            </article>
-            <article class="info-card">
-                <div class="number">4</div>
-                <h3>Թվային աշխարհի նորություններ</h3>
-                <p>Հետևիր կիբեռանվտանգության կարևոր զարգացումներին և սովորիր գնահատել տեղեկատվության հավաստիությունը։</p>
-            </article>
+
+        <div class="image-card">
+            <img
+                src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1000&q=85"
+                alt="Անձնական տվյալների պաշտպանություն"
+            >
+            <div class="image-caption">
+                Տվյալների պաշտպանություն
+            </div>
         </div>
+    </div>
+
+    <div class="info-grid">
+        <article class="info-card">
+            <div class="number">1</div>
+            <h2>Կիբեռհարձակումներ և վիրուսներ</h2>
+            <p>
+                Ծանոթացիր տարածված սպառնալիքներին,
+                սովորիր ճանաչել վտանգավոր հղումներն
+                ու կասկածելի նամակները։
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="number">2</div>
+            <h2>Անձնական տվյալների պաշտպանություն</h2>
+            <p>
+                Օգտագործիր ուժեղ գաղտնաբառեր,
+                երկքայլ հաստատում և սոցիալական
+                ցանցերի անվտանգության կարգավորումներ։
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="number">3</div>
+            <h2>Անվտանգության գործիքներ</h2>
+            <p>
+                Իմացիր հակավիրուսային ծրագրերի,
+                անվտանգ կապի և գաղտնաբառերի
+                կառավարիչների նշանակությունը։
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="number">4</div>
+            <h2>Թվային աշխարհի նորություններ</h2>
+            <p>
+                Հետևիր տվյալների արտահոսքերի,
+                նոր սպառնալիքների և կիբեռանվտանգության
+                կարևոր զարգացումների մասին տեղեկություններին։
+            </p>
+        </article>
     </div>
 </section>
 
 <section class="safe" id="safe">
-    <div class="safe-content">
-        <div>
-            <div class="section-kicker">ՔՈ ԱՆՎՏԱՆԳՈՒԹՅՈՒՆԸ ՔՈ ՁԵՌՔՈՒՄ Է</div>
-            <h2>ՍՏԵՂԾԻ՛Ր ԱՎԵԼԻ ԱՊԱՀՈՎ ԹՎԱՅԻՆ ՄԻՋԱՎԱՅՐ</h2>
-            <p>Մինչև որևէ հղում բացելը, անձնական տվյալ կիսելը կամ անհայտ ֆայլ ներբեռնելը՝ կանգ առ, մտածիր և ստուգիր։ Թվային անվտանգությունը սկսվում է տեղեկացված և պատասխանատու ընտրությունից։</p>
+    <div class="address">
+        <div class="address-block">
+            <span class="address-title">
+                ՆՅՈՒ ՅՈՐՔ, ԱՄԵՐԻԿԱՅԻ ՄԻԱՑՅԱԼ ՆԱՀԱՆԳՆԵՐ
+            </span>
+            149 5-ՐԴ ՊՈՂՈՏԱ, ԳՐԱՍԵՆՅԱԿ 500<br>
+            ՆՅՈՒ ՅՈՐՔ, ՆՅՈՒ ՅՈՐՔ 10010<br>
+            +1 (212) 994-8234<br>
+            COAF@COAF.ORG
         </div>
-        <img class="safe-image" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=85" alt="Անվտանգ թվային միջավայր">
+
+        <div class="address-block">
+            <span class="address-title">
+                ԵՐԵՎԱՆ, ՀԱՅԱՍՏԱՆ
+            </span>
+            ՄԵԼԻՔ ԱԴԱՄՅԱՆ 2/2<br>
+            ԵՐԵՎԱՆ 0010, ՀՀ<br>
+            +374 10 502076
+        </div>
     </div>
-    <div class="final-line">ԱՆՎՏԱՆԳՈՒԹՅՈՒՆԸ ՍԿՍՎՈՒՄ Է ՔԵԶՆԻՑ</div>
+
+    <div class="shield">
+        <img
+            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=85"
+            alt="Կիբեռանվտանգության թեմայով պատկեր"
+        >
+    </div>
+
+    <h2>
+        Այսուհետ դու կարող ես ավելի ապահով լինել թվային աշխարհում։
+    </h2>
+
+    <h3>ԵՂԻ՛Ր</h3>
+
+    <h1>ԿԻԲԵՌԱՆՎՏԱՆԳ</h1>
+
     <footer>
-        Նախագիծը ստեղծվել է 2026 թվականին՝ COAF SMART կենտրոնի Ծրագրավորում 77 խմբի կողմից։
+        2026 թ․ COAF SMART։ Կայքը ստեղծվել է
+        Ծրագրավորման 77 խմբի աշակերտների կողմից։
     </footer>
 </section>
 
@@ -466,6 +733,6 @@ footer {
 
 components.html(
     website_html,
-    height=3400,
+    height=900,
     scrolling=True,
 )
