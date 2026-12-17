@@ -220,7 +220,8 @@ st.markdown("""
     <h1>Հարց ու պատասխան</h1>
     <p>Տուր հարցդ և ստացիր պատասխան։</p>
 </div>
-""", unsafe_allow_html=True
+""", unsafe_allow_html=True)
+
 with st.form("question_form", clear_on_submit=True):
 
     question = st.text_area(
