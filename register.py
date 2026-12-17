@@ -258,7 +258,7 @@ if submitted:
 # ---------------- FOOTER ----------------
 st.markdown("""
 <div class="register-footer">
-    © 2026 <span>Եղիր կիբեռպաշտպան/<span
+    © 2026 <span>Եղիր կիբեռանվտանգ/<span
     Ձեր թվային անվտանգությունը՝ մեր առաջնահերթությունն է։
 </div>
 """, unsafe_allow_html=True)
