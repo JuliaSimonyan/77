@@ -21,7 +21,6 @@ pg = st.navigation(
 st.markdown("""
 <style>
 
-/* General page */
 .stApp {
     background: #eaf6ff;
 }
@@ -34,7 +33,8 @@ header[data-testid="stHeader"] {
     padding-top: 1.5rem;
 }
 
-/* Desktop navigation */
+/* DESKTOP NAVIGATION */
+
 [data-testid="stPageLink"] {
     display: flex;
     justify-content: center;
@@ -58,78 +58,56 @@ header[data-testid="stHeader"] {
     box-shadow: 0 5px 15px rgba(40, 100, 150, 0.13);
 }
 
-/* Hide mobile menu on desktop */
-.mobile-menu {
+/* MOBILE NAVIGATION - HIDDEN ON DESKTOP */
+
+.st-key-mobile_nav {
     display: none;
 }
 
-/* Small screens */
+/* MOBILE RESPONSIVE */
+
 @media screen and (max-width: 768px) {
 
-    /* Hide desktop navigation */
-    .desktop-menu {
+    /* Hide desktop navigation completely */
+    .st-key-desktop_nav {
         display: none !important;
     }
 
     /* Show mobile navigation */
-    .mobile-menu {
-        display: block !important;
-        position: relative;
+    .st-key-mobile_nav {
+        display: flex !important;
+        justify-content: flex-end;
         width: 100%;
-        z-index: 999;
     }
 
-    /* Menu button */
-    .mobile-menu summary {
-        list-style: none;
-        cursor: pointer;
-        width: 46px;
-        height: 46px;
-        margin-left: auto;
+    /* Mobile menu button */
+    .st-key-mobile_nav button {
         border-radius: 12px;
-        background: #ffffff;
-        border: 1px solid #c8e2f3;
-        color: #174b70;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 25px;
-        font-weight: bold;
-        box-shadow: 0 3px 10px rgba(40, 100, 150, 0.10);
-    }
-
-    .mobile-menu summary::-webkit-details-marker {
-        display: none;
-    }
-
-    /* Dropdown menu */
-    .mobile-menu .menu-content {
-        position: absolute;
-        right: 0;
-        top: 55px;
-        width: 220px;
         background: white;
-        border: 1px solid #d5e9f7;
-        border-radius: 14px;
-        padding: 10px;
-        box-shadow: 0 8px 25px rgba(40, 100, 150, 0.15);
-        z-index: 1000;
-    }
-
-    .mobile-menu .menu-content a {
-        display: flex;
-        width: 100%;
-        padding: 12px;
-        margin: 3px 0;
-        border-radius: 9px;
         color: #174b70;
-        text-decoration: none;
-        font-size: 15px;
-        box-sizing: border-box;
+        border: 1px solid #c8e2f3;
+        min-height: 46px;
+        font-size: 22px;
     }
 
-    .mobile-menu .menu-content a:hover {
-        background: #eaf6ff;
+    /* Dropdown width */
+    .st-key-mobile_nav [data-testid="stPopover"] {
+        width: auto;
+    }
+
+    .st-key-mobile_nav [data-testid="stPopoverBody"] {
+        min-width: 210px;
+        background: white;
+        border-radius: 14px;
+    }
+
+    .st-key-mobile_nav [data-testid="stPageLink"] {
+        width: 100%;
+    }
+
+    .st-key-mobile_nav [data-testid="stPageLink"] a {
+        justify-content: flex-start;
+        padding: 12px;
     }
 
     [data-testid="stMainBlockContainer"] {
@@ -141,48 +119,48 @@ header[data-testid="stHeader"] {
 """, unsafe_allow_html=True)
 
 
+# =================================
 # DESKTOP NAVIGATION
-st.markdown('<div class="desktop-menu">', unsafe_allow_html=True)
+# =================================
 
-left, home_col, chat_col, ai_col, login_col, register_col, right = st.columns(
-    [5, 1.5, 1.5, 1.5, 1.2, 1.5, 5],
-    gap="small",
-    vertical_alignment="center"
-)
+with st.container(key="desktop_nav"):
 
-with home_col:
-    st.page_link(Home, label="Գլխավոր էջ")
+    left, home_col, chat_col, ai_col, login_col, register_col, right = st.columns(
+        [5, 1.5, 1.5, 1.5, 1.2, 1.5, 5],
+        gap="small",
+        vertical_alignment="center"
+    )
 
-with chat_col:
-    st.page_link(Chat, label="AI օգնական")
+    with home_col:
+        st.page_link(Home, label="Գլխավոր էջ")
 
-with ai_col:
-    st.page_link(Ai, label="Bot օգնական")
+    with chat_col:
+        st.page_link(Chat, label="AI օգնական")
 
-with login_col:
-    st.page_link(Login, label="Մուտք")
+    with ai_col:
+        st.page_link(Ai, label="Bot օգնական")
 
-with register_col:
-    st.page_link(Register, label="Գրանցում")
+    with login_col:
+        st.page_link(Login, label="Մուտք")
 
-st.markdown('</div>', unsafe_allow_html=True)
+    with register_col:
+        st.page_link(Register, label="Գրանցում")
 
 
+# =================================
 # MOBILE NAVIGATION
-st.markdown("""
-<div class="mobile-menu">
-    <details>
-        <summary>☰</summary>
-        <div class="menu-content">
-            <a href="?page=home">Գլխավոր էջ</a>
-            <a href="?page=chat">AI օգնական</a>
-            <a href="?page=bot">Bot օգնական</a>
-            <a href="?page=login">Մուտք</a>
-            <a href="?page=register">Գրանցում</a>
-        </div>
-    </details>
-</div>
-""", unsafe_allow_html=True)
+# =================================
+
+with st.container(key="mobile_nav"):
+
+    with st.popover("☰", use_container_width=False):
+
+        st.page_link(Home, label="Գլխավոր էջ")
+        st.page_link(Chat, label="AI օգնական")
+        st.page_link(Ai, label="Bot օգնական")
+        st.page_link(Login, label="Մուտք")
+        st.page_link(Register, label="Գրանցում")
 
 
+# RUN APPLICATION
 pg.run()
