@@ -169,7 +169,7 @@ def valid_email(email):
 
 # ---------------- PAGE HEADER ----------------
 st.markdown("""
-<div class="register-icon">🛡️</div>
+
 <div class="register-title">Գրանցում</div>
 <div class="register-subtitle">
     Մուտքագրեք ձեր տվյալները
@@ -258,7 +258,7 @@ if submitted:
 # ---------------- FOOTER ----------------
 st.markdown("""
 <div class="register-footer">
-    © 2026 <span>ԿիբերՊաշտպանել/<span
+    © 2026 <span>Եղիր կիբեռպաշտպան<span
     Ձեր թվային անվտանգությունը՝ մեր առաջնահերթությունն է։
 </div>
 """, unsafe_allow_html=True)
