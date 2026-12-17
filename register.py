@@ -206,7 +206,7 @@ with st.form("registration_form", clear_on_submit=False):
     )
 
     code = st.text_area(
-        "Գաղտնաառ",
+        "Գաղտնաբառ",
         placeholder="Գրեք գաղտնաբառը այստեղ...",
         height=180
     )
@@ -258,7 +258,7 @@ if submitted:
 # ---------------- FOOTER ----------------
 st.markdown("""
 <div class="register-footer">
-    © 2026 <span>Եղիր կիբեռպաշտպան<span
+    © 2026 <span>Եղիր կիբեռպաշտպան/<span
     Ձեր թվային անվտանգությունը՝ մեր առաջնահերթությունն է։
 </div>
 """, unsafe_allow_html=True)
