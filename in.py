@@ -2,18 +2,17 @@
 import streamlit as st
 import html
 
-# ---------------- PAGE CONFIG ----------------
+
 st.set_page_config(
     page_title="Հարց ու պատասխան",
-    page_icon="💬",
     layout="wide"
 )
 
-# ---------------- SESSION STATE ----------------
+
 if "questions" not in st.session_state:
     st.session_state.questions = []
 
-# ---------------- CUSTOM CSS ----------------
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
@@ -216,16 +215,12 @@ div[data-testid="stAlert"] {
 """, unsafe_allow_html=True)
 
 
-# ---------------- HERO ----------------
 st.markdown("""
 <div class="hero">
     <h1>Հարց ու պատասխան</h1>
     <p>Տուր հարցդ և ստացիր պատասխան։</p>
 </div>
-""", unsafe_allow_html=True)
-
-
-# ---------------- QUESTION FORM ----------------
+""", unsafe_allow_html=True
 with st.form("question_form", clear_on_submit=True):
 
     question = st.text_area(
@@ -240,7 +235,7 @@ with st.form("question_form", clear_on_submit=True):
         use_container_width=True
     )
 
-# ---------------- PROCESS QUESTION ----------------
+
 if submitted:
     if not question.strip():
         st.error("Գրիր քո հարցը։")
@@ -249,7 +244,7 @@ if submitted:
         st.success("Հարցը հաջողությամբ ուղարկվեց։")
 
 
-# ---------------- QUESTION HISTORY ----------------
+
 st.markdown("---")
 st.markdown("### 💬 Հարցերի պատմություն")
 
@@ -286,7 +281,7 @@ else:
 st.markdown('</div>', unsafe_allow_html=True)
 
 
-# ---------------- FOOTER ----------------
+
 st.markdown("""
 <div class="footer">
     © 2026 ՀԱՐՑ ՈՒ ՊԱՏԱՍԽԱՆ | ԿԻԲԵՌԱՆՎՏԱՆԳՈՒԹՅՈՒՆ
