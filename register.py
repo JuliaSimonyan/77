@@ -8,7 +8,11 @@ import re
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+.st-emotion-cache-1rndm00{
+color 2.white
 
+
+}
 .stApp {
     background:
         radial-gradient(circle at 50% 15%, rgba(0, 230, 118, 0.10), transparent 35%),
