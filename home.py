@@ -738,7 +738,12 @@ footer {
 </body>
 </html>
 """
-
+website_html = (
+    website_html
+    .replace("IMAGE1_PLACEHOLDER", image1)
+    .replace("IMAGE2_PLACEHOLDER", image2)
+    .replace("IMAGE3_PLACEHOLDER", image3)
+)
 components.html(
     website_html,
     height=900,
