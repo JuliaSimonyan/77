@@ -83,7 +83,7 @@ html {
 }
 
 .block-container {
-    max-width: 1180px !important;
+    max-width: 1380px !important;
     padding: 20px 35px 30px !important;
 }
 
