@@ -269,7 +269,7 @@ footer {
 }
 
 .block-container {
-    max-width: 1100px !important;
+    max-width: 1380px !important;
     padding: 2.5rem 5% 3rem !important;
 }
 
@@ -565,7 +565,7 @@ if st.session_state.logged_in:
         "Օգտատեր"
     )
 
-    st.markdown(f"""
+    st.html(f"""
     <div class="account-card">
 
         <h2>Դուք արդեն մուտք եք գործել</h2>
@@ -579,7 +579,7 @@ if st.session_state.logged_in:
         </p>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.write("")
 
@@ -740,14 +740,14 @@ else:
 # FOOTER
 # =========================================================
 
-st.markdown("""
+st.html("""
 <div class="login-footer">
 
-    © 2026 <span>ԿԻԲԵՐՊԱՇՏՊԱՆ</span>
+    © 2026 <span>Եղիր Կիբեռանվտանգ</span>
 
     <br>
 
     Ձեր թվային անվտանգությունը՝ մեր առաջնահերթությունն է։
 
 </div>
-""", unsafe_allow_html=True)
+""")
