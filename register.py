@@ -3,17 +3,13 @@ import streamlit as st
 
 from auth import register_user
 
-
-# =========================================================
-# CSS DESIGN
-# Same visual identity as the login page
-# =========================================================
-
 st.markdown("""
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap');
-
+.st-emotion-cache-1rndm00 {
+color:white !important;
+}
 :root {
     --green: #2ecc71;
     --green-bright: #39ff88;
@@ -411,11 +407,10 @@ if submitted:
 
 st.markdown("---")
 
-st.markdown(
+st.html(
     "<p style='text-align:center;color:#9eaaa1;'>"
     "Արդեն ունե՞ք հաշիվ։"
-    "</p>",
-    unsafe_allow_html=True
+    "</p>"
 )
 
 if st.button(
@@ -429,7 +424,7 @@ if st.button(
 # FOOTER
 # =========================================================
 
-st.markdown("""
+st.html("""
 <div class="register-footer">
 
     © 2026
@@ -438,4 +433,4 @@ st.markdown("""
     Ձեր թվային անվտանգությունը՝ մեր առաջնահերթությունն է։
 
 </div>
-""", unsafe_allow_html=True)
+""")
