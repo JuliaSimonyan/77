@@ -639,20 +639,15 @@ footer {
 
     <div class="image-grid">
         <div class="image-card">
-            <img
-                src="image1.png"
-                alt="Թվային անվտանգության պատկեր"
-            >
+           <img src="IMAGE1_PLACEHOLDER" alt="Թվային անվտանգություն">
             <div class="image-caption">
                 Թվային անվտանգություն
             </div>
         </div>
 
         <div class="image-card">
-            <img
-                src="image2.png"
-                alt="Անձնական տվյալների պաշտպանություն"
-            >
+            <img src="IMAGE2_PLACEHOLDER" alt="Անձնական տվյալների պաշտպանություն">
+
             <div class="image-caption">
                 Տվյալների պաշտպանություն
             </div>
@@ -723,10 +718,7 @@ footer {
     </div>
 
     <div class="shield">
-        <img
-            src="image3.png"
-            alt="Կիբեռանվտանգության թեմայով պատկեր"
-        >
+       <img src="IMAGE3_PLACEHOLDER" alt="Կիբեռանվտանգություն">
     </div>
 
     <h2>
