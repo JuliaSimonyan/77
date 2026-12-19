@@ -21,6 +21,7 @@ def get_connection():
     return connection
 
 
+
 def initialize_database():
     with closing(get_connection()) as conn:
         conn.execute("""
@@ -35,6 +36,19 @@ def initialize_database():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+
+        columns = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(users)").fetchall()
+        }
+
+        # Migrate the old database column name
+        if "first_name" in columns and "name" not in columns:
+            conn.execute("""
+                ALTER TABLE users
+                RENAME COLUMN first_name TO name
+            """)
+
         conn.commit()
 
 
