@@ -26,7 +26,7 @@ def initialize_database():
         conn.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                first_name TEXT NOT NULL,
+                name TEXT NOT NULL,
                 surname TEXT NOT NULL,
                 age INTEGER,
                 email TEXT NOT NULL COLLATE NOCASE UNIQUE,
@@ -48,11 +48,11 @@ def hash_password(password, salt):
 
 
 def register_user(name, surname, age, email, password):
-    first_name = (first_name or "").strip()
+    name = (name or "").strip()
     surname = (surname or "").strip()
     email = (email or "").strip().lower()
 
-    if not first_name or not surname:
+    if not name or not surname:
         return False, "Լրացրեք անունը և ազգանունը։"
 
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
@@ -76,7 +76,7 @@ def register_user(name, surname, age, email, password):
         with closing(get_connection()) as conn:
             conn.execute("""
                 INSERT INTO users (
-                    first_name,
+                    name,
                     surname,
                     age,
                     email,
@@ -85,7 +85,7 @@ def register_user(name, surname, age, email, password):
                 )
                 VALUES (?, ?, ?, ?, ?, ?)
             """, (
-                first_name,
+                name,
                 surname,
                 age,
                 email,
@@ -112,7 +112,7 @@ def authenticate_user(email, password):
     try:
         with closing(get_connection()) as conn:
             user = conn.execute("""
-                SELECT id, first_name, surname, age, email,
+                SELECT id, name, surname, age, email,
                        password_salt, password_hash
                 FROM users
                 WHERE email = ? COLLATE NOCASE
@@ -139,7 +139,7 @@ def authenticate_user(email, password):
 
     return {
         "id": user["id"],
-        "first_name": user["first_name"],
+        "name": user["name"],
         "surname": user["surname"],
         "age": user["age"],
         "email": user["email"]
