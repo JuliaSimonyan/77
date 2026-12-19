@@ -220,7 +220,7 @@ nav a:hover {
 }
 
 .cyber-title h1 {
-    font-size: clamp(38px, 4.4vw, 66px);
+    font-size: clamp(34px, 20px, 66px);
     line-height: 1.12;
     font-weight: 800;
     letter-spacing: -2px;
@@ -622,7 +622,7 @@ footer {
     <div class="image-grid">
         <div class="image-card">
             <img
-                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=85"
+                src="image1.png"
                 alt="Թվային անվտանգության պատկեր"
             >
             <div class="image-caption">
@@ -632,7 +632,7 @@ footer {
 
         <div class="image-card">
             <img
-                src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1000&q=85"
+                src="image2.png"
                 alt="Անձնական տվյալների պաշտպանություն"
             >
             <div class="image-caption">
@@ -688,27 +688,25 @@ footer {
     <div class="address">
         <div class="address-block">
             <span class="address-title">
-                ՆՅՈՒ ՅՈՐՔ, ԱՄԵՐԻԿԱՅԻ ՄԻԱՑՅԱԼ ՆԱՀԱՆԳՆԵՐ
-            </span>
-            149 5-ՐԴ ՊՈՂՈՏԱ, ԳՐԱՍԵՆՅԱԿ 500<br>
-            ՆՅՈՒ ՅՈՐՔ, ՆՅՈՒ ՅՈՐՔ 10010<br>
-            +1 (212) 994-8234<br>
-            COAF@COAF.ORG
+           - ՄԵՐ ՆՊԱՏԱԿԸ — Ստեղծել ավելի ապահով թվային միջավայր։
+           </span>
+- ՄԵՐ ԱՌԱՔԵԼՈՒԹՅՈՒՆԸ — Տարածել կիբեռանվտանգության մասին գիտելիքներ։
+- ՄԵՐ ԿԱՐԾԻՔԸ — Անվտանգությունը սկսվում է գիտակցված ընտրությունից։
         </div>
 
         <div class="address-block">
             <span class="address-title">
-                ԵՐԵՎԱՆ, ՀԱՅԱՍՏԱՆ
+        - Մի՛ տարածիր անձնական տվյալներդ։
             </span>
-            ՄԵԼԻՔ ԱԴԱՄՅԱՆ 2/2<br>
-            ԵՐԵՎԱՆ 0010, ՀՀ<br>
-            +374 10 502076
+- Օգտագործի՛ր ուժեղ գաղտնաբառեր։
+- Մի՛ բացիր կասկածելի հղումներ։
+- Մի՛ վստահիր անծանոթ հաղորդագրություններին։
         </div>
     </div>
 
     <div class="shield">
         <img
-            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=85"
+            src="image3.png"
             alt="Կիբեռանվտանգության թեմայով պատկեր"
         >
     </div>
