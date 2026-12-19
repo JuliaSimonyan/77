@@ -47,7 +47,7 @@ def hash_password(password, salt):
     ).hex()
 
 
-def register_user(first_name, surname, age, email, password):
+def register_user(name, surname, age, email, password):
     first_name = (first_name or "").strip()
     surname = (surname or "").strip()
     email = (email or "").strip().lower()
