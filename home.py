@@ -31,7 +31,29 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+def get_image_base64(filename):
+    image_path = Path(__file__).parent / filename
 
+    with open(image_path, "rb") as image_file:
+        encoded = base64.b64encode(image_file.read()).decode("utf-8")
+
+    extension = image_path.suffix.lower()
+
+    mime_types = {
+        ".png": "image/png",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".webp": "image/webp"
+    }
+
+    mime = mime_types.get(extension, "image/png")
+
+    return f"data:{mime};base64,{encoded}"
+
+
+image1 = get_image_base64("image1.png")
+image2 = get_image_base64("image2.png")
+image3 = get_image_base64("image3.png")
 website_html = r"""
 <!DOCTYPE html>
 <html lang="hy">
