@@ -3,11 +3,6 @@ import os
 import streamlit as st
 import requests
 
-
-# =========================================================
-# AI CONFIGURATION
-# =========================================================
-
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
@@ -22,7 +17,7 @@ class AIServiceError(Exception):
 
 
 # =========================================================
-# SECRETS
+# SECRET CONFIGURATION
 # =========================================================
 
 def get_secret(name, default=None):
@@ -71,7 +66,7 @@ def get_ollama_url():
 
 
 # =========================================================
-# GROQ AI
+# GROQ AI REQUEST
 # =========================================================
 
 def groq_request(messages, max_tokens=1800):
@@ -112,19 +107,29 @@ def groq_request(messages, max_tokens=1800):
         )
 
     except requests.exceptions.Timeout:
-        raise AIServiceError("Groq-ի պատասխանը ուշանում է։")
+        raise AIServiceError(
+            "Groq-ի պատասխանը ուշանում է։ Փորձիր կրկին։"
+        )
 
     except requests.exceptions.ConnectionError:
-        raise AIServiceError("Չհաջողվեց միանալ Groq սերվերին։")
+        raise AIServiceError(
+            "Չհաջողվեց միանալ Groq սերվերին։"
+        )
 
     except requests.exceptions.RequestException:
-        raise AIServiceError("Groq կապի սխալ առաջացավ։")
+        raise AIServiceError(
+            "Groq կապի սխալ առաջացավ։"
+        )
 
     if response.status_code == 401:
-        raise AIServiceError("Groq API բանալին սխալ է։")
+        raise AIServiceError(
+            "Groq API բանալին սխալ է կամ անվավեր։"
+        )
 
     if response.status_code == 403:
-        raise AIServiceError("Groq-ը մերժել է հարցումը։")
+        raise AIServiceError(
+            "Groq-ը մերժել է հարցումը։"
+        )
 
     if response.status_code == 404:
         raise AIServiceError(
@@ -157,7 +162,7 @@ def groq_request(messages, max_tokens=1800):
 
 
 # =========================================================
-# OLLAMA AI
+# OLLAMA AI REQUEST
 # =========================================================
 
 def ollama_request(messages, max_tokens=1800):
@@ -189,15 +194,20 @@ def ollama_request(messages, max_tokens=1800):
         )
 
     except requests.exceptions.Timeout:
-        raise AIServiceError("Ollama-ի պատասխանը ուշանում է։")
+        raise AIServiceError(
+            "Ollama-ի պատասխանը ուշանում է։"
+        )
 
     except requests.exceptions.ConnectionError:
         raise AIServiceError(
-            "Չհաջողվեց միանալ Ollama-ին։ Ստուգիր սերվերը։"
+            "Չհաջողվեց միանալ Ollama-ին։ "
+            "Ստուգիր սերվերի հասցեն։"
         )
 
     except requests.exceptions.RequestException:
-        raise AIServiceError("Ollama կապի սխալ առաջացավ։")
+        raise AIServiceError(
+            "Ollama կապի սխալ առաջացավ։"
+        )
 
     if response.status_code == 404:
         raise AIServiceError(
@@ -236,41 +246,13 @@ def ai_request(provider, messages, max_tokens=1800):
     if provider == "Ollama":
         return ollama_request(messages, max_tokens)
 
-    raise AIServiceError("Ընտրված AI ծառայությունը ճանաչված չէ։")
+    raise AIServiceError(
+        "Ընտրված AI ծառայությունը ճանաչված չէ։"
+    )
 
 
 # =========================================================
-# ARMENIAN TO ENGLISH TRANSLATION
-# =========================================================
-
-def translate_to_english(question, provider):
-
-    messages = [
-        {
-            "role": "system",
-            "content": """
-You are a professional Armenian-to-English translator.
-
-Translate the user's Armenian text into clear English.
-
-Rules:
-- Preserve the original meaning.
-- Do not answer the question.
-- Do not add explanations.
-- Return only the English translation.
-"""
-        },
-        {
-            "role": "user",
-            "content": question
-        }
-    ]
-
-    return ai_request(provider, messages, 1000)
-
-
-# =========================================================
-# CYBERSECURITY AI ASSISTANT
+# CYBERSECURITY AI
 # =========================================================
 
 def solve_cybersecurity_question(question, provider):
@@ -279,60 +261,65 @@ def solve_cybersecurity_question(question, provider):
         {
             "role": "system",
             "content": """
-You are CYBERDEFENDER, a helpful cybersecurity education
-assistant.
+You are CYBERDEFENDER, an expert cybersecurity
+education assistant.
 
-Your task is to help users understand cybersecurity
-and protect themselves online.
+You must answer the user's questions in natural,
+clear and grammatically correct EASTERN ARMENIAN.
 
-SPECIALIZATION:
+YOUR SPECIALIZATION:
 
-1. Password safety and account protection.
-2. Phishing emails and suspicious links.
+1. Password protection.
+2. Phishing and suspicious links.
 3. Online scams and fraud prevention.
-4. Personal information and privacy.
+4. Personal information protection.
 5. Social media security.
-6. Device and network safety.
+6. Device and network security.
 7. Safe internet habits.
-8. Recognizing suspicious messages and websites.
-9. What to do if an account may be compromised.
-10. Basic cybersecurity education.
+8. Account protection and recovery.
+9. Cybersecurity awareness.
+10. Basic digital safety education.
 
-RESPONSE STRUCTURE:
+ANSWER STRUCTURE:
 
-Explanation:
-Explain the topic in simple language.
+When appropriate, organize your answer using:
 
-Possible risks:
-Describe the relevant security risks.
+Բացատրություն:
+Explain the topic simply.
 
-Recommended protection:
-Give practical defensive recommendations.
+Հնարավոր վտանգներ:
+Explain relevant security risks.
 
-What to do next:
-Provide clear and safe next steps.
+Ինչպե՞ս պաշտպանվել:
+Give practical defensive advice.
 
-IMPORTANT SAFETY RULES:
+Հաջորդ քայլեր:
+Give clear recommendations.
 
-- Focus on prevention, education and defense.
-- Never provide instructions for breaking into accounts,
-  stealing passwords, bypassing security or compromising
-  other people's devices.
-- Do not help create malware, phishing campaigns or
-  credential-stealing tools.
-- Do not request passwords, API keys, verification codes
-  or other secret information.
-- Never claim that a website or file is safe without
-  sufficient evidence.
-- Do not invent facts or claim to have checked a device.
-- Encourage users to involve a trusted adult when they
-  encounter suspicious or upsetting online activity.
+IMPORTANT RULES:
+
+- Always answer in Armenian.
+- Use simple and understandable language.
+- Be helpful, respectful and educational.
+- Focus on prevention and protection.
+- Never provide instructions for breaking into
+  accounts, stealing passwords or compromising devices.
+- Never help create phishing attacks or malware.
+- Never request passwords, verification codes,
+  API keys or other confidential information.
+- Do not claim that you have inspected a device,
+  account or website when you have not.
+- Do not invent facts.
+- For suspicious messages, explain how to verify
+  them safely without opening suspicious links.
 - If the question is unrelated to cybersecurity,
   politely explain your specialization.
 - If the question is unclear, ask for clarification.
-- Use simple, understandable English.
+- Encourage users to involve a trusted adult
+  when appropriate.
+- Never present guesses as verified facts.
 
-Return the complete answer in ENGLISH only.
+Return the answer in ARMENIAN only.
 """
         },
         {
@@ -345,40 +332,7 @@ Return the complete answer in ENGLISH only.
 
 
 # =========================================================
-# ENGLISH TO ARMENIAN TRANSLATION
-# =========================================================
-
-def translate_to_armenian(answer, provider):
-
-    messages = [
-        {
-            "role": "system",
-            "content": """
-You are a professional English-to-Armenian translator.
-
-Translate the entire English response into natural,
-fluent and grammatically correct Eastern Armenian.
-
-Rules:
-- Preserve the complete meaning.
-- Do not summarize or omit information.
-- Keep headings and numbered lists.
-- Use natural Armenian terminology.
-- Do not add explanations.
-- Return Armenian text only.
-"""
-        },
-        {
-            "role": "user",
-            "content": answer
-        }
-    ]
-
-    return ai_request(provider, messages, 2500)
-
-
-# =========================================================
-# COMPLETE AI PIPELINE
+# PROCESS QUESTION
 # =========================================================
 
 def process_question(question, provider):
@@ -388,64 +342,62 @@ def process_question(question, provider):
     if not question:
         raise AIServiceError("Հարցը դատարկ է։")
 
-    english_question = translate_to_english(
+    return solve_cybersecurity_question(
         question,
         provider
     )
 
-    english_answer = solve_cybersecurity_question(
-        english_question,
-        provider
-    )
-
-    armenian_answer = translate_to_armenian(
-        english_answer,
-        provider
-    )
-
-    if not armenian_answer.strip():
-        raise AIServiceError(
-            "Չհաջողվեց ստանալ վերջնական պատասխանը։"
-        )
-
-    return armenian_answer
-
 
 # =========================================================
-# DESIGN
+# CUSTOM DESIGN
 # =========================================================
 
 st.markdown("""
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap');
+/* =====================================================
+   ORIGINAL CYBERDEFENDER COLOR PALETTE
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg: #e5ebdf;
-    --banner: #e9e1ce;
-    --card: #f8f6ef;
-    --border: #d9dfd2;
-    --green: #2a5a40;
-    --green-dark: #234b34;
-    --green-title: #285239;
-    --text: #25372b;
-    --muted: #657568;
+    --green: #39ff88;
+    --green-dark: #13b85e;
+    --green-soft: #8affb8;
+
+    --bg: #050807;
+    --card: #0c1410;
+    --card-light: #101d15;
+
+    --border: rgba(57, 255, 136, 0.25);
+
+    --text: #ecfff3;
+    --muted: #a3b8aa;
 }
+
+
+/* =====================================================
+   GLOBAL
+===================================================== */
 
 html, body, [class*="css"],
 .stApp, input, textarea, button, label {
-    font-family: 'Noto Sans Armenian', sans-serif !important;
+    font-family: 'Montserrat',
+                 'Noto Sans Armenian',
+                 sans-serif !important;
 }
 
 .stApp {
-    background: var(--bg);
-    color: var(--text);
-}
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #10251a 0%,
+            transparent 48%
+        ),
+        var(--bg);
 
-header[data-testid="stHeader"],
-#MainMenu,
-footer {
-    display: none;
+    color: var(--text);
 }
 
 .block-container {
@@ -453,40 +405,99 @@ footer {
     padding: 2rem 5% 3rem 5% !important;
 }
 
-/* HERO */
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+#MainMenu,
+footer {
+    display: none;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
 
 .hero {
-    background: var(--banner);
-    border: 1px solid #d8cfb8;
-    border-radius: 20px;
-    padding: 55px 30px;
+    position: relative;
+    overflow: hidden;
+
     text-align: center;
-    margin-bottom: 35px;
-    box-shadow: 0 5px 20px rgba(42,90,64,.05);
+
+    padding: 75px 25px 65px;
+
+    margin-bottom: 40px;
+
+    border-bottom: 1px solid var(--border);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(57, 255, 136, 0.13),
+            transparent 68%
+        );
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border: 1px solid rgba(57,255,136,.12);
+    border-radius: 50%;
+
+    top: -130px;
+    left: calc(50% - 110px);
 }
 
 .hero-icon {
     font-size: 43px;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
+
+    filter: drop-shadow(
+        0 0 15px rgba(57,255,136,.35)
+    );
 }
 
 .hero h1 {
-    color: var(--green-title);
-    font-size: clamp(30px, 5vw, 48px);
+    color: var(--green);
+
+    font-size: clamp(34px, 5vw, 55px);
+
     font-weight: 800;
-    margin-bottom: 12px;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 12px rgba(57,255,136,.25),
+        0 0 25px rgba(57,255,136,.25);
+
+    margin-bottom: 15px;
 }
 
 .hero p {
-    color: #526052;
+    color: #b7d3c1;
+
     font-size: 16px;
-    line-height: 1.8;
+
+    line-height: 1.9;
+
+    max-width: 700px;
+
+    margin: auto;
 }
 
-/* HEADINGS */
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
 
 h1, h2, h3 {
-    color: var(--green-title) !important;
+    color: var(--green) !important;
     font-weight: 800 !important;
 }
 
@@ -503,111 +514,261 @@ p {
     line-height: 1.8;
 }
 
-/* INFO CARD */
-
-.info-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px;
-    margin: 20px 0;
+label {
+    font-weight: 600 !important;
 }
 
-/* FORM */
+
+/* =====================================================
+   INTRODUCTION CARD
+===================================================== */
+
+.intro-card {
+    background: linear-gradient(
+        145deg,
+        #101b14,
+        #080e0b
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 25px 28px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 0 25px rgba(57,255,136,.045);
+}
+
+.intro-card p {
+    color: #b7d3c1;
+    margin-bottom: 0;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
 
 [data-testid="stForm"] {
-    background: var(--card);
+    background: linear-gradient(
+        145deg,
+        #101b14,
+        #080e0b
+    );
+
     border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 28px;
-    box-shadow: 0 6px 20px rgba(42,90,64,.05);
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 0 35px rgba(57,255,136,.07);
+}
+
+[data-testid="stForm"]:hover {
+    border-color: rgba(57,255,136,.4);
 }
 
 label p {
-    color: var(--green-title) !important;
+    color: var(--green-soft) !important;
+    font-size: 14px !important;
     font-weight: 700 !important;
 }
+
+
+/* =====================================================
+   SELECT BOX
+===================================================== */
 
 [data-baseweb="select"] > div {
-    background: #edf1eb !important;
-    border-color: #d9dfd2 !important;
-    border-radius: 10px !important;
-}
+    background: #050a07 !important;
 
-[data-testid="stTextArea"] textarea {
-    background: #edf1eb !important;
-    color: #25372b !important;
-    border: 1px solid #d9dfd2 !important;
+    border: 1px solid #246b40 !important;
+
     border-radius: 12px !important;
+
+    color: white !important;
 }
 
-[data-testid="stTextArea"] textarea:focus {
-    border-color: var(--green) !important;
-    box-shadow: 0 0 0 2px rgba(42,90,64,.12) !important;
+[data-baseweb="select"] span {
+    color: white !important;
 }
 
-/* BUTTONS */
+
+/* =====================================================
+   TEXT AREA
+===================================================== */
+
+div[data-testid="stTextArea"] textarea {
+    background: #050a07 !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #246b40 !important;
+
+    border-radius: 13px !important;
+
+    caret-color: var(--green);
+
+    transition: .25s;
+}
+
+div[data-testid="stTextArea"] textarea::placeholder {
+    color: #82998a !important;
+}
+
+div[data-testid="stTextArea"] textarea:focus {
+    border: 1px solid var(--green) !important;
+
+    box-shadow:
+        0 0 15px rgba(57,255,136,.18) !important;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
 
 div.stButton > button,
+div.stFormSubmitButton > button,
 [data-testid="stFormSubmitButton"] button {
+
     background: var(--green) !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 10px !important;
-    padding: 12px 20px !important;
-    min-height: 45px;
-    font-weight: 700 !important;
-    transition: .2s;
+
+    color: #031008 !important;
+
+    border: 1px solid var(--green) !important;
+
+    border-radius: 12px !important;
+
+    font-weight: 800 !important;
+
+    min-height: 48px;
+
+    transition: all .25s ease;
+
+    box-shadow:
+        0 3px 12px rgba(57,255,136,.08);
+}
+
+div.stButton > button *,
+div.stFormSubmitButton > button *,
+[data-testid="stFormSubmitButton"] button * {
+    color: #031008 !important;
+    font-weight: 800 !important;
 }
 
 div.stButton > button:hover,
+div.stFormSubmitButton > button:hover,
 [data-testid="stFormSubmitButton"] button:hover {
-    background: var(--green-dark) !important;
+
+    background: var(--green-soft) !important;
+
+    border-color: var(--green-soft) !important;
+
+    box-shadow:
+        0 0 22px rgba(57,255,136,.35);
+
     transform: translateY(-2px);
 }
 
-/* CHAT MESSAGES */
+div.stButton > button:focus,
+div.stFormSubmitButton > button:focus {
+    outline: 2px solid var(--green) !important;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   CHAT MESSAGES
+===================================================== */
 
 [data-testid="stChatMessage"] {
-    background: var(--card);
-    border: 1px solid var(--border);
+
+    background: linear-gradient(
+        120deg,
+        #101d15,
+        #0a110d
+    );
+
+    border: 1px solid #205c37;
+
     border-radius: 15px;
-    padding: 18px;
-    margin-bottom: 15px;
+
+    padding: 20px;
+
+    margin: 16px 0;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.20);
 }
 
-/* ALERTS */
+[data-testid="stChatMessage"] p {
+    color: #e5ffed;
+    line-height: 1.8;
+}
 
-[data-testid="stAlert"] {
+
+/* =====================================================
+   ALERTS
+===================================================== */
+
+div[data-testid="stAlert"] {
+
+    background: #101b14;
+
+    border: 1px solid var(--border);
+
     border-radius: 12px;
+
+    color: white;
 }
 
-/* DIVIDER */
+
+/* =====================================================
+   DIVIDER
+===================================================== */
 
 hr {
-    border-color: #c7d4c1 !important;
-    margin: 30px 0 !important;
+    border-color: rgba(57,255,136,.2) !important;
+    margin: 32px 0 !important;
 }
 
-/* FOOTER */
 
-.custom-footer {
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+
     text-align: center;
-    padding: 35px 20px;
+
+    color: #82998a;
+
+    padding: 40px 10px 20px;
+
     margin-top: 45px;
-    background: var(--banner);
-    border-radius: 16px;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
 }
 
-.custom-footer h3 {
-    color: var(--green-title);
+.footer strong {
+    color: var(--green);
+    font-size: 15px;
 }
 
-.custom-footer p {
-    color: #526052;
-}
 
-/* MOBILE */
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media (max-width: 768px) {
 
@@ -616,48 +777,23 @@ hr {
     }
 
     .hero {
-        padding: 35px 18px;
+        padding: 50px 12px 40px;
+    }
+
+    .hero p {
+        font-size: 14px;
     }
 
     [data-testid="stForm"] {
         padding: 18px;
     }
-}
 
-/* DARK MODE */
-
-@media (prefers-color-scheme: dark) {
-
-    :root {
-        --bg: #18231c;
-        --banner: #26372b;
-        --card: #202e24;
-        --border: #3b5140;
-        --green: #477c5a;
-        --green-dark: #376448;
-        --green-title: #c3dec6;
-        --text: #e5eee6;
-        --muted: #b4c5b7;
-    }
-
-    .stApp {
-        background: var(--bg);
-        color: var(--text);
-    }
-
-    .hero p,
-    .custom-footer p {
-        color: #d0ddd2;
-    }
-
-    [data-testid="stTextArea"] textarea,
-    [data-baseweb="select"] > div {
-        background: #29392e !important;
-        color: #edf5ee !important;
+    .intro-card {
+        padding: 20px;
     }
 
     [data-testid="stChatMessage"] {
-        color: #edf5ee;
+        padding: 14px;
     }
 }
 
@@ -674,12 +810,12 @@ st.markdown("""
 
     <div class="hero-icon">🛡️</div>
 
-    <h1>ԿԻԲԵՐՊԱՇՏՊԱՆ</h1>
+    <h1>ՀԱՐՑ ՈՒ ՊԱՏԱՍԽԱՆ</h1>
 
     <p>
         Քո անձնական AI օգնականը կիբերանվտանգության աշխարհում։
         <br>
-        Տուր հարցդ և ստացիր օգտակար խորհուրդներ հայերենով։
+        Տուր հարցդ և ստացիր պատասխան ու օգտակար խորհուրդներ։
     </p>
 
 </div>
@@ -690,19 +826,24 @@ st.markdown("""
 # INTRODUCTION
 # =========================================================
 
-st.markdown("## Հարց ու պատասխան")
+st.markdown("""
+<div class="intro-card">
 
-st.write("""
-Ունե՞ս հարց կիբերանվտանգության վերաբերյալ։
+    <h3>Բարի գալուստ ԿԻԲԵՐՊԱՇՏՊԱՆ</h3>
 
-Մեր AI օգնականը կօգնի հասկանալ առցանց վտանգները,
-ճանաչել կասկածելի հաղորդագրությունները և պաշտպանել
-քո անձնական տվյալներն ու հաշիվները։
-""")
+    <p>
+        Հարցրու ամեն ինչ կիբերանվտանգության մասին։
+        Մեր AI օգնականը կօգնի հասկանալ առցանց վտանգները,
+        ճանաչել խարդախությունները և պաշտպանել քո
+        անձնական տվյալները։
+    </p>
+
+</div>
+""", unsafe_allow_html=True)
+
 
 st.info(
-    "Գրիր հայերենով։ AI-ն կմշակի հարցդ և պատասխանը "
-    "կներկայացնի հայերենով։ Մի՛ ուղարկիր գաղտնաբառեր, "
+    "Գրիր հայերենով։ Մի՛ ուղարկիր գաղտնաբառեր, "
     "հաստատման կոդեր կամ անձնական գաղտնի տվյալներ։"
 )
 
@@ -719,14 +860,12 @@ if "chat_history" not in st.session_state:
 # CHAT HISTORY
 # =========================================================
 
-st.divider()
-
-st.header("💬 Մեր զրույցը")
+st.markdown("## 💬 Մեր զրույցը")
 
 if not st.session_state.chat_history:
 
     st.info(
-        "Դեռ հարցեր չկան։ Գրիր քո առաջին հարցը և սկսիր զրույցը։"
+        "Դեռ հարցեր չկան։ Գրիր քո առաջին հարցը։"
     )
 
 else:
@@ -748,29 +887,33 @@ else:
 # QUESTION FORM
 # =========================================================
 
-st.divider()
+st.markdown("---")
 
-st.header("Ներկայացրու քո հարցը")
+st.markdown("## ✉ Ներկայացրու քո հարցը")
 
-with st.form("cyber_ai_form", clear_on_submit=True):
+with st.form(
+    "cyberdefender_question_form",
+    clear_on_submit=True
+):
 
     provider = st.selectbox(
         "Ընտրիր AI ծառայությունը",
         options=PROVIDERS,
-        index=0,
-        help="Կարող ես ընտրել Groq AI կամ Ollama։"
+        index=0
     )
 
     question = st.text_area(
         "Քո հարցը",
         placeholder=(
-            "Օրինակ՝ Ինչպե՞ս կարող եմ ճանաչել ֆիշինգային նամակը։"
+            "Օրինակ՝ Ինչպե՞ս կարող եմ պաշտպանել իմ "
+            "սոցիալական ցանցի հաշիվը։"
         ),
-        height=150
+        height=160,
+        label_visibility="visible"
     )
 
     submitted = st.form_submit_button(
-        "✉ Հարցնել AI օգնականին",
+        "✉ Ուղարկել հարցը",
         use_container_width=True
     )
 
@@ -783,12 +926,12 @@ if submitted:
 
     if not question or not question.strip():
 
-        st.warning("Խնդրում ենք գրել ձեր հարցը։")
+        st.error("Խնդրում ենք գրել ձեր հարցը։")
 
     elif len(question.strip()) > 2000:
 
         st.warning(
-            "Հարցը չափազանց երկար է։ Փորձիր այն կարճացնել։"
+            "Հարցը չափազանց երկար է։ Խնդրում ենք կարճացնել։"
         )
 
     else:
@@ -811,6 +954,7 @@ if submitted:
             })
 
             st.success("Պատասխանը պատրաստ է։")
+
             st.rerun()
 
         except AIServiceError as error:
@@ -831,7 +975,7 @@ if submitted:
 
 if st.session_state.chat_history:
 
-    st.divider()
+    st.markdown("---")
 
     if st.button(
         "🗑 Մաքրել զրույցը",
@@ -839,6 +983,7 @@ if st.session_state.chat_history:
     ):
 
         st.session_state.chat_history = []
+
         st.rerun()
 
 
@@ -847,17 +992,15 @@ if st.session_state.chat_history:
 # =========================================================
 
 st.markdown("""
-<div class="custom-footer">
+<div class="footer">
 
-    <h3>🛡️ ԿԻԲԵՐՊԱՇՏՊԱՆ</h3>
+    <strong>🛡 ԿԻԲԵՐՊԱՇՏՊԱՆ</strong>
 
     <p>
         Իմացիր։ Պաշտպանիր։ Մնա անվտանգ։
     </p>
 
-    <small>
-        © 2026 ԿԻԲԵՐՊԱՇՏՊԱՆ | Կիբերանվտանգություն
-    </small>
+    © 2026 ԿԻԲԵՐՊԱՇՏՊԱՆ | ԿԻԲԵՐԱՆՎՏԱՆԳՈՒԹՅՈՒՆ
 
 </div>
 """, unsafe_allow_html=True)
