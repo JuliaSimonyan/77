@@ -352,7 +352,7 @@ def process_question(question, provider):
 # CUSTOM DESIGN
 # =========================================================
 
-st.markdown("""
+st.html("""
 <style>
 
 /* =====================================================
@@ -798,17 +798,10 @@ hr {
 }
 
 </style>
-""", unsafe_allow_html=True)
+""")
 
-
-# =========================================================
-# HERO SECTION
-# =========================================================
-
-st.markdown("""
+st.html("""
 <div class="hero">
-
-    <div class="hero-icon">🛡️</div>
 
     <h1>ՀԱՐՑ ՈՒ ՊԱՏԱՍԽԱՆ</h1>
 
@@ -819,14 +812,9 @@ st.markdown("""
     </p>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
-
-# =========================================================
-# INTRODUCTION
-# =========================================================
-
-st.markdown("""
+st.html("""
 <div class="intro-card">
 
     <h3>Բարի գալուստ ԿԻԲԵՐՊԱՇՏՊԱՆ</h3>
@@ -839,7 +827,7 @@ st.markdown("""
     </p>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 st.info(
@@ -860,7 +848,7 @@ if "chat_history" not in st.session_state:
 # CHAT HISTORY
 # =========================================================
 
-st.markdown("## 💬 Մեր զրույցը")
+st.markdown("Մեր զրույցը")
 
 if not st.session_state.chat_history:
 
@@ -991,7 +979,7 @@ if st.session_state.chat_history:
 # FOOTER
 # =========================================================
 
-st.markdown("""
+st.html("""
 <div class="footer">
 
     <strong>🛡 ԿԻԲԵՐՊԱՇՏՊԱՆ</strong>
@@ -1003,4 +991,4 @@ st.markdown("""
     © 2026 ԿԻԲԵՐՊԱՇՏՊԱՆ | ԿԻԲԵՐԱՆՎՏԱՆԳՈՒԹՅՈՒՆ
 
 </div>
-""", unsafe_allow_html=True)
+""")
