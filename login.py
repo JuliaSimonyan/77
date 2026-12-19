@@ -237,7 +237,9 @@ st.markdown("""
     --muted: #9eaaa1;
 }
 
-
+.st-emotion-cache-1rndm00 {
+color:white !important;
+}
 /* GLOBAL */
 
 html, body, [class*="css"],
