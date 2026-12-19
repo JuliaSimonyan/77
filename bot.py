@@ -3,15 +3,6 @@ import streamlit as st
 import base64
 from pathlib import Path
 
-# ---------------- PAGE CONFIG ----------------
-
-st.set_page_config(
-    page_title="ԿԻԲԵՐՊԱՇՏՊԱՆ | Թվային անվտանգություն",
-    page_icon="🛡️",
-    layout="wide",
-    initial_sidebar_state="collapsed"
-)
-
 # ---------------- IMAGE LOADER ----------------
 
 BASE_DIR = Path(__file__).parent
@@ -574,7 +565,9 @@ h1, h2, h3, p, span, a {
         grid-template-columns: repeat(2,minmax(0,1fr));
     }
 }
-
+.st-emotion-cache-1rndm00 {
+color: white !important;
+}
 @media(max-width:600px) {
     .block-container {
         padding: 12px 18px 25px !important;
@@ -648,13 +641,6 @@ st.html("""
     </div>
 </div>
 
-<div class="top-menu">
-    <a href="#home">ԳԼԽԱՎՈՐ</a>
-    <a href="#about">ՄԵՐ ՄԱՍԻՆ</a>
-    <a href="#features">ՀՆԱՐԱՎՈՐՈՒԹՅՈՒՆՆԵՐ</a>
-    <a href="#steps">ԻՆՉՊԵՍ ՕԳՏՎԵԼ</a>
-    <a href="#contact">ԿԱՊ</a>
-</div>
 """)
 
 
