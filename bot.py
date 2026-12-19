@@ -3,7 +3,14 @@ import streamlit as st
 import base64
 from pathlib import Path
 
-# ---------------- IMAGE LOADER ----------------
+if not st.session_state.get("logged_in", False):
+    st.warning("Այս էջը դիտելու համար նախ պետք է մուտք գործեք։")
+    st.switch_page("login.py")
+    st.stop()
+
+# ---------------- USER INFORMATION ----------------
+
+user = st.session_state.get("user", {})
 
 BASE_DIR = Path(__file__).parent
 IMAGE_DIR = BASE_DIR
