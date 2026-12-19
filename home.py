@@ -1,11 +1,7 @@
 import streamlit as st
 import streamlit.components.v1 as components
-
-st.set_page_config(
-    page_title="ԱՆՎՏԱՆԳ ԳՈՏԻ | COAF SMART",
-    layout="wide",
-    initial_sidebar_state="collapsed",
-)
+import base64
+from pathlib import Path
 
 st.markdown(
     """
