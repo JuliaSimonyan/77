@@ -797,6 +797,172 @@ hr {
     }
 }
 
+/* ==========================================
+   CYBERDEFENDER COLOR AND CONTRAST FIX
+========================================== */
+
+/* Information and alert boxes */
+div[data-testid="stAlert"],
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    background: #101d15 !important;
+    color: #ecfff3 !important;
+    border: 1px solid rgba(57,255,136,0.35) !important;
+    border-radius: 13px !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] div {
+    color: #dfffea !important;
+}
+
+/* AI chat message background */
+[data-testid="stChatMessage"] {
+    background: linear-gradient(
+        145deg,
+        #101d15,
+        #0a110d
+    ) !important;
+
+    border: 1px solid rgba(57,255,136,0.28) !important;
+    border-radius: 17px !important;
+    padding: 22px !important;
+
+    box-shadow: 0 5px 22px rgba(0,0,0,0.22) !important;
+}
+
+/* All AI response text */
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"],
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] * {
+    color: #e5ffed !important;
+}
+
+/* Paragraphs */
+[data-testid="stChatMessage"] p {
+    color: #e5ffed !important;
+    line-height: 1.85 !important;
+}
+
+/* Headings */
+[data-testid="stChatMessage"] h1,
+[data-testid="stChatMessage"] h2,
+[data-testid="stChatMessage"] h3,
+[data-testid="stChatMessage"] h4 {
+    color: #39ff88 !important;
+    font-weight: 800 !important;
+    margin-top: 22px !important;
+    margin-bottom: 12px !important;
+}
+
+/* Lists and bullet points */
+[data-testid="stChatMessage"] ul,
+[data-testid="stChatMessage"] ol {
+    padding-left: 27px !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+}
+
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] li p {
+    color: #d8f5e2 !important;
+    line-height: 1.9 !important;
+    margin-bottom: 7px !important;
+}
+
+/* Bold text */
+[data-testid="stChatMessage"] strong,
+[data-testid="stChatMessage"] b {
+    color: #8affb8 !important;
+    font-weight: 800 !important;
+}
+
+/* Inline code */
+[data-testid="stChatMessage"] code {
+    background: #14271b !important;
+    color: #8affb8 !important;
+    border: 1px solid #205c37 !important;
+    border-radius: 5px !important;
+    padding: 3px 6px !important;
+}
+
+/* Code blocks */
+[data-testid="stChatMessage"] pre {
+    background: #050a07 !important;
+    border: 1px solid #205c37 !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stChatMessage"] pre code {
+    color: #dfffea !important;
+    border: none !important;
+}
+
+/* Chat captions */
+[data-testid="stChatMessage"] [data-testid="stCaptionContainer"],
+[data-testid="stChatMessage"] [data-testid="stCaptionContainer"] * {
+    color: #91b69d !important;
+}
+
+/* Form labels */
+[data-testid="stForm"] label,
+[data-testid="stForm"] label p {
+    color: #8affb8 !important;
+}
+
+/* Select box */
+[data-baseweb="select"] > div {
+    background: #0c1710 !important;
+    border: 1px solid #246b40 !important;
+    color: #ecfff3 !important;
+}
+
+[data-baseweb="select"] * {
+    color: #ecfff3 !important;
+}
+
+/* Dropdown menu */
+[data-baseweb="popover"] {
+    background: #101d15 !important;
+}
+
+[data-baseweb="menu"] {
+    background: #101d15 !important;
+}
+
+[data-baseweb="menu"] * {
+    color: #ecfff3 !important;
+}
+
+/* Text input */
+[data-testid="stTextArea"] textarea {
+    background: #050a07 !important;
+    color: #ecfff3 !important;
+    border: 1px solid #246b40 !important;
+}
+
+/* Better section separation */
+hr {
+    border-color: rgba(57,255,136,0.22) !important;
+    margin: 35px 0 !important;
+}
+
+/* Success, warning and error messages */
+[data-testid="stAlert"][kind="success"] {
+    background: #102519 !important;
+    border-color: #267a46 !important;
+}
+
+[data-testid="stAlert"][kind="warning"] {
+    background: #282012 !important;
+    border-color: #9b7732 !important;
+}
+
+[data-testid="stAlert"][kind="error"] {
+    background: #291414 !important;
+    border-color: #a74747 !important;
+}
+
 </style>
 """)
 
