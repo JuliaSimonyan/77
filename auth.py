@@ -1,4 +1,8 @@
 
+import sqlite3
+import hashlib
+import secrets
+import hmac
 from auth import authenticate_user
 
 # Inside your existing login page,
