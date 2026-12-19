@@ -1,85 +1,130 @@
 
-
 import streamlit as st
+import base64
+from pathlib import Path
+
+# ---------------- PAGE CONFIG ----------------
+
+st.set_page_config(
+    page_title="ԿԻԲԵՐՊԱՇՏՊԱՆ | Թվային անվտանգություն",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="collapsed"
+)
+
+# ---------------- IMAGE LOADER ----------------
+
+BASE_DIR = Path(__file__).parent
+IMAGE_DIR = BASE_DIR
+
+def get_image(filename):
+    path = IMAGE_DIR / filename
+
+    if not path.exists():
+        st.warning(f"Image not found: {filename}")
+        return ""
+
+    extension = path.suffix.lower()
+
+    mime_types = {
+        ".png": "image/png",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".webp": "image/webp"
+    }
+
+    mime = mime_types.get(extension)
+
+    if not mime:
+        st.warning(f"Unsupported image format: {filename}")
+        return ""
+
+    encoded = base64.b64encode(
+        path.read_bytes()
+    ).decode("utf-8")
+
+    return f"data:{mime};base64,{encoded}"
+
+
+hero_image = get_image("hero.png")
+feature1 = get_image("feature1.png")
+feature2 = get_image("feature2.png")
+feature3 = get_image("feature3.png")
 
 
 # ---------------- CSS ----------------
+
 st.markdown("""
 <style>
 
-.st-emotion-cache-r6kf2v {
-max-width:1050px !important;}
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #070e09;
+    --surface: #101c14;
+    --surface2: #14251a;
+    --green: #35e887;
+    --green-light: #8affb9;
+    --text: #f2fff6;
+    --muted: #a6b9ac;
+    --border: rgba(53,232,135,.19);
+}
 
 * {
     box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-padding-top: 25px;
 }
 
 .stApp {
     background:
-        radial-gradient(ellipse at 50% 0%, #10251a 0%, transparent 50%),
-        #070d09;
-    color: #f1fff5;
+        radial-gradient(
+            ellipse at 50% 0%,
+            #142c1d 0%,
+            transparent 48%
+        ),
+        var(--bg);
+    color: var(--text);
     font-family: 'Montserrat', sans-serif;
 }
 
-html {
-    scroll-behavior: smooth;
+.block-container {
+    max-width: 1180px !important;
+    padding: 20px 35px 30px !important;
 }
-
 
 header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* GENERAL TEXT */
-h1, h2, h3, p, span {
+footer {
+    display: none;
+}
+
+h1, h2, h3, p, span, a {
     font-family: 'Montserrat', sans-serif;
 }
 
-/* NAVIGATION */
-.top-menu {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 18px;
-    background: rgba(11, 20, 14, 0.95);
-    border: 1px solid rgba(46, 204, 113, 0.15);
-    border-radius: 14px;
-    margin-bottom: 25px;
-}
-
-.top-menu a {
-    color: #c5e8d0 !important;
-    text-decoration: none !important;
-    padding: 11px 18px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.top-menu a:hover {
-    color: #07100a !important;
-    background: #2ecc71;
-    box-shadow: 0 0 15px #2ecc71;
-}
-
 /* HEADER */
+
 .site-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 20px;
-    padding: 25px 10px;
-    border-bottom: 1px solid rgba(46, 204, 113, 0.2);
+    gap: 15px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .logo {
-    color: #2ecc71;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green);
     font-size: 23px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -87,389 +132,537 @@ h1, h2, h3, p, span {
 
 .logo-icon {
     font-size: 32px;
-    margin-right: 10px;
-    filter: drop-shadow(0 0 8px #2ecc71);
+    filter: drop-shadow(0 0 10px var(--green));
 }
 
 .nav-label {
-    color: #a8cbb4;
+    color: var(--muted);
     font-size: 13px;
 }
 
+/* NAVIGATION */
 
-.badge {
-    display: inline-block;
-    padding: 9px 16px;
-    color: #2ecc71;
-    background: rgba(46, 204, 113, 0.1);
-    border: 1px solid rgba(46, 204, 113, 0.3);
-    border-radius: 30px;
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 25px;
-    letter-spacing: 1px;
-}
-
-.dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: #2ecc71;
-    border-radius: 50%;
-    margin-right: 8px;
-    box-shadow: 0 0 10px #2ecc71;
-}
-
-.hero h1 {
-    color: #f1fff5;
-    font-size: clamp(36px, 5vw, 62px);
-    line-height: 1.25;
-    font-weight: 800;
-    margin-bottom: 25px;
-}
-
-.hero h1 span {
-    color: #2ecc71;
-    text-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
-}
-
-
-.hero-description {
-    color: #a8b8ad;
-    font-size: 15px;
-    line-height: 1.9;
-    max-width: 600px;
-    margin-bottom: 20px;
-}
-
-.hero-note {
-    color: #2ecc71;
-    font-size: 13px;
-    margin-bottom: 28px;
-}
-
-/* TELEGRAM BUTTON */
-.bot-button {
-    display: inline-block;
-    padding: 15px 27px;
-    background: #2ecc71;
-    color: #061008 !important;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 800;
-    text-decoration: none !important;
-    transition: 0.3s;
-}
-
-.bot-button:hover {
-    background: #65ff9b;
-    transform: translateY(-4px);
-    box-shadow: 0 0 25px rgba(46, 204, 113, 0.5);
-}
-
-/* SHIELD */
-.visual {
-    position: relative;
+.top-menu {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-width: 300px;
-    min-height: 350px;
-}
-
-.halo {
-    position: absolute;
-    width: 290px;
-    height: 290px;
-    border: 1px solid rgba(46, 204, 113, 0.3);
-    border-radius: 50%;
-    box-shadow: 0 0 60px rgba(46, 204, 113, 0.1);
-}
-
-.shield-svg {
-    width: 230px;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 0 25px rgba(46, 204, 113, 0.4));
-}
-
-.floating-icon {
-    position: absolute;
-    font-size: 28px;
-    background: #10251a;
-    padding: 14px;
-    border: 1px solid #2ecc71;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 10px;
+    padding: 13px;
+    background: rgba(16,28,20,.85);
+    border: 1px solid var(--border);
     border-radius: 15px;
-    box-shadow: 0 0 20px rgba(46, 204, 113, 0.2);
 }
 
-.lock {
-    top: 20px;
-    right: 5px;
+.top-menu a {
+    display: inline-block;
+    color: #d8f4e1 !important;
+    text-decoration: none !important;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s;
 }
 
-.key {
-    bottom: 20px;
-    left: 5px;
+.top-menu a:hover {
+    color: #06140b !important;
+    background: var(--green);
+    box-shadow: 0 0 18px rgba(53,232,135,.3);
+}
+
+/* HERO */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 55px;
+    padding: 75px 5px 85px;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    margin-bottom: 25px;
+    color: var(--green-light);
+    background: rgba(53,232,135,.09);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+}
+
+.hero h1 {
+    margin: 0 0 23px;
+    color: var(--text);
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--green);
+    text-shadow: 0 0 22px rgba(53,232,135,.25);
+}
+
+.hero-description {
+    max-width: 520px;
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.hero-note {
+    margin-bottom: 27px;
+    color: var(--green-light);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bot-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 25px;
+    background: var(--green);
+    color: #06140b !important;
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.bot-button:hover {
+    background: var(--green-light);
+    color: #06140b !important;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(53,232,135,.25);
+}
+
+.hero-visual {
+    width: 100%;
+    height: 390px;
+    overflow: hidden;
+    border: 1px solid rgba(53,232,135,.35);
+    border-radius: 25px;
+    background: var(--surface);
+    box-shadow: 0 20px 55px rgba(0,0,0,.3);
+    position: relative;
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, rgba(4,15,8,.4));
+    pointer-events: none;
 }
 
 /* SECTIONS */
+
 .section {
-    padding-top: 80px;
-    padding-bottom: 35px;
-    scroll-margin-top: 25px;
+    padding: 85px 0 35px;
+    scroll-margin-top: 30px;
 }
 
 .section-head {
     text-align: center;
-    max-width: 1050px;
+    max-width: 720px;
     margin: 0 auto 45px;
 }
 
 .kicker {
-    color: #2ecc71;
-    font-size: 12px;
+    color: var(--green);
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 3px;
 }
 
 .section-head h2 {
-    color: #f1fff5;
-    font-size: 30px;
-    font-weight: 800;
     margin: 15px 0;
+    color: var(--text);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.4;
 }
 
 .section-head p {
-    color: #9aafa0;
-    font-size: 14px;
-    line-height: 1.8;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
 }
 
 /* ABOUT */
+
 .about-box {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 30px;
-    padding: 35px;
-    background: #101b14;
-    border: 1px solid #1c4c2d;
-    border-radius: 20px;
-    box-shadow: 0 0 30px rgba(46, 204, 113, 0.05);
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 35px;
+    padding: 38px;
+    background: linear-gradient(135deg,#122219,#0d1811);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
 }
 
 .about-copy h3 {
-    color: #2ecc71;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
+    color: var(--green);
+    font-size: 21px;
 }
 
 .about-copy p {
-    color: #b2c6b8;
-    font-size: 14px;
-    line-height: 2;
+    color: #b6c9bc;
+    font-size: 13px;
+    line-height: 2.1;
 }
 
 .about-aside {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
 }
 
 .mini-line {
-    padding: 17px;
-    background: #14251a;
-    border: 1px solid rgba(46, 204, 113, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px;
+    color: #dff8e7;
+    background: var(--surface2);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    color: #d9ffe4;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .mini-icon {
-    color: #2ecc71;
-    margin-right: 10px;
+    color: var(--green);
+    font-size: 20px;
 }
 
 /* FEATURES */
+
 .features {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 23px;
 }
 
 .feature {
-    padding: 30px;
-    background: #101b14;
-    border: 1px solid #1b4229;
-    border-radius: 18px;
-    transition: 0.3s;
-}
-.hero {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 45px;
-    padding: 65px 10px;
-    border-bottom: 1px solid rgba(46, 204, 113, 0.12);
-}
-
-.hero-content {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.hero-note {
-    width: 100%;
-    max-width: 460px;
-    height: 340px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     overflow: hidden;
-    border-radius: 24px;
-    border: 1px solid rgba(46, 204, 113, 0.3);
-    background: #10251a;
-    box-shadow: 0 15px 45px rgba(46, 204, 113, 0.12);
+    background: linear-gradient(145deg,#13251a,#0e1912);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: .3s;
 }
-
-.hero-note img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 24px;
-}
-.st-emotion-cache-pkbazv {
-color: white;}
 
 .feature:hover {
     transform: translateY(-7px);
-    border-color: #2ecc71;
-    box-shadow: 0 10px 35px rgba(46, 204, 113, 0.12);
+    border-color: var(--green);
+    box-shadow: 0 15px 35px rgba(53,232,135,.1);
 }
-.feature-icon img {
-width: 100%;}
-.feature-icon {
-width: 350px;
-    font-size: 35px;
-    margin-bottom: 15px;
+
+.feature-image {
+    width: 100%;
+    height: 205px;
+    overflow: hidden;
+    background: #14251a;
+}
+
+.feature-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.feature:hover .feature-image img {
+    transform: scale(1.06);
+}
+
+.feature-content {
+    padding: 24px;
 }
 
 .feature h3 {
-    color: #2ecc71;
-    font-size: 17px;
-    margin-bottom: 12px;
+    color: var(--green);
+    font-size: 16px;
+    margin: 0 0 12px;
 }
 
 .feature p {
-    color: #a8b8ad;
-    font-size: 13px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* HOW TO USE */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.step {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 17px;
+    border-radius: 13px;
+    background: rgba(53,232,135,.13);
+    color: var(--green);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.step h3 {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 12px;
     line-height: 1.8;
 }
 
 /* QUOTE */
+
 .quote {
     padding: 55px 30px;
     text-align: center;
-    background: linear-gradient(135deg, #10251a, #07110b);
-    border: 1px solid #1d6036;
-    border-radius: 22px;
+    background: linear-gradient(135deg,#142a1c,#09130c);
+    border: 1px solid rgba(53,232,135,.3);
+    border-radius: 23px;
 }
 
 .quote-mark {
+    color: var(--green);
     font-size: 65px;
-    color: #2ecc71;
     line-height: 1;
 }
 
 .quote h2 {
-    color: #f1fff5;
-    font-size: 25px;
+    max-width: 800px;
+    margin: 12px auto 20px;
+    color: var(--text);
+    font-size: clamp(20px,3vw,29px);
     line-height: 1.6;
-    margin-bottom: 20px;
 }
 
 .quote p {
-    color: #9aafa0;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+    margin-top: 65px;
+    padding: 48px 25px;
+    text-align: center;
+    background: #12241a;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+}
+
+.cta h2 {
+    color: var(--text);
+    font-size: clamp(22px,3vw,32px);
+    margin-bottom: 13px;
+}
+
+.cta p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
 }
 
 /* FOOTER */
+
 .footer {
-    margin-top: 75px;
-    padding: 35px 10px;
-    background: #050a07;
-    border-top: 1px solid #1c4c2d;
+    margin-top: 85px;
+    padding: 38px 10px;
     text-align: center;
+    border-top: 1px solid var(--border);
 }
 
 .footer strong {
-    color: #2ecc71;
-    font-size: 16px;
+    color: var(--green);
+    font-size: 17px;
 }
 
 .footer p {
-    color: #82988a;
-    font-size: 12px;
+    color: #91a498;
+    font-size: 11px;
+    line-height: 1.9;
     margin-top: 10px;
 }
 
-/* MOBILE */
-@media (max-width: 768px) {
+/* RESPONSIVE */
+
+@media(max-width:850px) {
     .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 55px 10px;
-    }
-
-    .visual {
-        width: 100%;
-    }
-
-    .features {
         grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 55px 0;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .about-box {
         grid-template-columns: 1fr;
-        padding: 22px;
     }
 
-    .section-head h2 {
-        font-size: 24px;
+    .features {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px) {
+    .block-container {
+        padding: 12px 18px 25px !important;
     }
 
     .site-header {
         justify-content: center;
         text-align: center;
     }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .top-menu {
+        gap: 5px;
+        padding: 9px;
+    }
+
+    .top-menu a {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-visual {
+        height: 270px;
+    }
+
+    .features,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .about-box {
+        padding: 24px;
+    }
+
+    .section {
+        padding-top: 65px;
+    }
+
+    .quote {
+        padding: 35px 20px;
+    }
+
+    .bot-button {
+        width: 100%;
+        max-width: 300px;
+    }
 }
+
 </style>
 """, unsafe_allow_html=True)
 
 
-
 # ---------------- HEADER ----------------
+
 st.html("""
 <div class="site-header">
     <div class="logo">
         <span class="logo-icon">🛡</span>
         ԿԻԲԵՐՊԱՇՏՊԱՆ
     </div>
+
     <div class="nav-label">
         Քո թվային անվտանգության ուղեկիցը
     </div>
+</div>
+
+<div class="top-menu">
+    <a href="#home">ԳԼԽԱՎՈՐ</a>
+    <a href="#about">ՄԵՐ ՄԱՍԻՆ</a>
+    <a href="#features">ՀՆԱՐԱՎՈՐՈՒԹՅՈՒՆՆԵՐ</a>
+    <a href="#steps">ԻՆՉՊԵՍ ՕԳՏՎԵԼ</a>
+    <a href="#contact">ԿԱՊ</a>
 </div>
 """)
 
 
 # ---------------- HERO ----------------
-st.html("""
-<section class="hero">
 
-    <!-- LEFT SIDE: TEXT -->
+st.html(f"""
+<section class="hero" id="home">
+
     <div class="hero-content">
 
         <div class="badge">
@@ -483,52 +676,27 @@ st.html("""
         </h1>
 
         <p class="hero-description">
-            Ծանոթացի՛ր Telegram բոտի հետ,
-            որը կօգնի ստեղծել ուժեղ և դժվար գուշակվող
-            գաղտնաբառեր։ Քո առցանց անվտանգության
-            առաջին քայլը սկսվում է այստեղ։
+            Ծանոթացի՛ր մեր Telegram բոտին, որը կօգնի
+            ստեղծել ուժեղ և դժվար գուշակվող գաղտնաբառեր։
+            Քո առցանց անվտանգության առաջին քայլը
+            սկսվում է այստեղ։
+        </p>
+
+        <p class="hero-note">
+            ✓ Պարզ օգտագործում &nbsp; ✓ Արագ արդյունք
         </p>
 
         <a href="https://t.me/aipassword_bot"
            target="_blank"
+           rel="noopener noreferrer"
            class="bot-button">
             ✈ Բացել Telegram բոտը
         </a>
 
     </div>
 
-    <!-- RIGHT SIDE: IMAGE -->
-    <div class="hero-note">
-        <img src="https://i.pinimg.com/736x/b9/0a/b2/b90ab2bda22c4cbf26735030bcba1ee7.jpg">
-    </div>
-
-</section>
-      
-    </div>
-
-            <path d="M110 10 197 43v61c0 57-36 101-87 130-51-29-87-73-87-130V43l87-33Z"
-                fill="#0D2B20"
-                stroke="url(#shieldGrad)"
-                stroke-width="3"/>
-
-            <path d="M110 28 181 55v49c0 46-28 82-71 108-43-26-71-62-71-108V55l71-27Z"
-                fill="url(#shieldGrad)"
-                fill-opacity=".10"
-                stroke="#79FFC0"
-                stroke-opacity=".45"/>
-
-            <path d="m76 124 23 23 47-51"
-                stroke="#9CFFD0"
-                stroke-width="10"
-                stroke-linecap="round"
-                stroke-linejoin="round"/>
-
-            <circle cx="110" cy="125" r="65"
-                stroke="#79FFC0"
-                stroke-opacity=".15"
-                stroke-width="1.5"/>
-
-        </svg>
+    <div class="hero-visual">
+        <img src="{hero_image}" alt="Կիբեռանվտանգության պատկեր">
     </div>
 
 </section>
@@ -536,6 +704,7 @@ st.html("""
 
 
 # ---------------- ABOUT ----------------
+
 st.html("""
 <section class="section" id="about">
 
@@ -547,8 +716,8 @@ st.html("""
         </h2>
 
         <p>
-            Պարզ ներկայացում այն մասին, թե ինչու է ստեղծվել
-            բոտը և ինչով կարող է օգտակար լինել։
+            Ծանոթացիր ԿիբերՊաշտպանին և իմացիր,
+            թե ինչպես կարող է այն օգնել քեզ։
         </p>
     </div>
 
@@ -595,11 +764,11 @@ st.html("""
 
 
 # ---------------- FEATURES ----------------
-st.html("""
+
+st.html(f"""
 <section class="section" id="features">
 
     <div class="section-head">
-
         <span class="kicker">ՀՆԱՐԱՎՈՐՈՒԹՅՈՒՆՆԵՐ</span>
 
         <h2>
@@ -610,35 +779,97 @@ st.html("""
             Բոտի հիմնական առանձնահատկությունները՝
             ներկայացված պարզ և հասկանալի ձևով։
         </p>
-
     </div>
 
     <div class="features">
 
         <div class="feature">
-            <div class="feature-icon"> <img src="https://v1.padlet.pics/3/image.webp?t=c_limit%2Cdpr_1%2Ch_768%2Cw_1376&url=https%3A%2F%2Fu1.padletusercontent.com%2Fuploads%2Fpadlet-uploads-usc1%2F6801601751%2F09f60c368a3b7e9105bdb53fe27aaf14%2Fimage.png%3Fexpiry_token%3D5WaHZRdGG3LkUVQGy3SZ-zdRtq89aJeottSBaF_Hii8dmxJqYDvE2-MDbblcM-ZrVekXW99RReKkJFIoMoKio9ItVdh0QWdzcSp9YgUxAAJMICPHDnjBfre5BAmKkXgTfAhK4l2AExx3QJgd3tdZ56w8LTltnVBAuWZzVFhGtXVzO5L1LptatxpkhebqggWEXbPxQZQ9WvsIc4nYMx4Zbw%3D%3D"></div>
-            <h3>Ուժեղ գաղտնաբառեր</h3>
-            <p>
-                Ստեղծիր բարդ համադրություններ,
-                որոնք դժվար է գուշակել։
-            </p>
+            <div class="feature-image">
+                <img src="{feature1}" alt="Ուժեղ գաղտնաբառեր">
+            </div>
+            <div class="feature-content">
+                <h3>Ուժեղ գաղտնաբառեր</h3>
+                <p>
+                    Ստեղծիր բարդ համադրություններ,
+                    որոնք դժվար է գուշակել։
+                </p>
+            </div>
         </div>
 
         <div class="feature">
-            <div class="feature-icon"> <img src="https://v1.padlet.pics/3/image.webp?t=c_limit%2Cdpr_1%2Ch_768%2Cw_1408&url=https%3A%2F%2Fu1.padletusercontent.com%2Fuploads%2Fpadlet-uploads-usc1%2F6801601751%2F7f87bfcdb231dae5f5d82469383dce06%2Fimage.png%3Fexpiry_token%3D5WaHZRdGG3LkUVQGy3SZ-zdRtq89aJeottSBaF_Hii8dmxJqYDvE2-MDbblcM-ZrVekXW99RReKkJFIoMoKio9ItVdh0QWdzcSp9YgUxAALacpMjlJ4UAjkSKsB3Othrg2xlGVOhHAgSGPa7ndWJKw_j1QOq6woiEXB7myvjby1duMAM5LdYfw77zs00NN1cXVFR8u-D0movendS0FkznQ%3D%3D"></div>
-            <h3>Անհատական ընտրություն</h3>
-            <p>
-                Ընտրիր գաղտնաբառի երկարությունն
-                ու նախընտրած նշանները։
-            </p>
+            <div class="feature-image">
+                <img src="{feature2}" alt="Անհատական ընտրություն">
+            </div>
+            <div class="feature-content">
+                <h3>Անհատական ընտրություն</h3>
+                <p>
+                    Ընտրիր գաղտնաբառի երկարությունն
+                    ու նախընտրած նշանները։
+                </p>
+            </div>
         </div>
 
         <div class="feature">
-            <div class="feature-icon"> <img src="https://v1.padlet.pics/3/image.webp?t=c_limit%2Cdpr_1%2Ch_768%2Cw_1408&url=https%3A%2F%2Fu1.padletusercontent.com%2Fuploads%2Fpadlet-uploads-usc1%2F6801601751%2F1e4ceae7885a015ac7e27bcc1fc869de%2Fimage.png%3Fexpiry_token%3D5WaHZRdGG3LkUVQGy3SZ-zdRtq89aJeottSBaF_Hii8dmxJqYDvE2-MDbblcM-ZrVekXW99RReKkJFIoMoKio9ItVdh0QWdzcSp9YgUxAAI75k7Bv_5HspVPmFMQL3hrgVFAzKouEup0RSQCiWrEUDeZelew_Dg0cQddVZ0Wf6Y4RbOJ1XkM170r7sSWYnyX9Aoke32tuVlG6G8ULnhdVg%3D%3D"></div>
-            <h3>Տարբեր նշաններ</h3>
+            <div class="feature-image">
+                <img src="{feature3}" alt="Տարբեր նշաններ">
+            </div>
+            <div class="feature-content">
+                <h3>Տարբեր նշաններ</h3>
+                <p>
+                    Համադրիր մեծատառեր, փոքրատառեր,
+                    թվեր և հատուկ նշաններ։
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+""")
+
+
+# ---------------- HOW TO USE ----------------
+
+st.html("""
+<section class="section" id="steps">
+
+    <div class="section-head">
+        <span class="kicker">ՍԿՍԻՐ ԱՅՍՏԵՂԻՑ</span>
+
+        <h2>Ինչպե՞ս օգտվել բոտից</h2>
+
+        <p>
+            Ընդամենը երեք պարզ քայլ՝
+            քո գաղտնաբառը ստեղծելու համար։
+        </p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Բացի՛ր բոտը</h3>
             <p>
-                Համադրիր մեծատառեր, փոքրատառեր,
-                թվեր և հատուկ նշաններ։
+                Անցիր մեր Telegram բոտ և սկսիր
+                օգտագործել դրա հնարավորությունները։
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Ընտրի՛ր կարգավորումները</h3>
+            <p>
+                Նշիր գաղտնաբառի ցանկալի երկարությունն
+                ու օգտագործվող նշանները։
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Ստացի՛ր արդյունքը</h3>
+            <p>
+                Ստեղծիր նոր գաղտնաբառ և պահպանիր
+                այն անվտանգ վայրում։
             </p>
         </div>
 
@@ -649,6 +880,7 @@ st.html("""
 
 
 # ---------------- QUOTE ----------------
+
 st.html("""
 <section class="section">
 
@@ -662,8 +894,7 @@ st.html("""
         </h2>
 
         <p>
-            Մի՛ օգտագործիր նույն գաղտնաբառը
-            տարբեր հաշիվների համար։
+            Մի՛ օգտագործիր նույն գաղտնաբառը տարբեր հաշիվների համար։
         </p>
 
     </div>
@@ -672,7 +903,31 @@ st.html("""
 """)
 
 
+# ---------------- CALL TO ACTION ----------------
+
+st.html("""
+<section class="cta" id="contact">
+
+    <h2>Պատրա՞ստ ես պաշտպանել քո թվային աշխարհը</h2>
+
+    <p>
+        Սկսիր հենց հիմա և կատարիր առաջին քայլը
+        դեպի ավելի անվտանգ առցանց միջավայր։
+    </p>
+
+    <a href="https://t.me/aipassword_bot"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="bot-button">
+        ✈ Միանալ Telegram բոտին
+    </a>
+
+</section>
+""")
+
+
 # ---------------- FOOTER ----------------
+
 st.html("""
 <div class="footer">
 
@@ -688,5 +943,3 @@ st.html("""
 
 </div>
 """)
-
-    
