@@ -401,7 +401,7 @@ html, body, [class*="css"],
 }
 
 .block-container {
-    max-width: 1250px !important;
+    max-width: 1380px !important;
     padding: 2rem 5% 3rem 5% !important;
 }
 
