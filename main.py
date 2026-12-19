@@ -10,11 +10,10 @@ st.set_page_config(
 Home = st.Page("home.py", title="Գլխավոր էջ", default=True)
 Chat = st.Page("in.py", title="AI օգնական")
 Ai = st.Page("bot.py", title="Bot օգնական")
-Login = st.Page("login.py", title="Մուտք")
-Register = st.Page("register.py", title="Գրանցում")
+Login = st.Page("login.py", title="Մուտք / Գրանցում")
 
 pg = st.navigation(
-    [Home, Chat, Ai, Login, Register],
+    [Home, Chat, Ai, Login],
     position="hidden"
 )
 
@@ -125,8 +124,8 @@ header[data-testid="stHeader"] {
 
 with st.container(key="desktop_nav"):
 
-    left, home_col, chat_col, ai_col, login_col, register_col, right = st.columns(
-        [5, 1.5, 1.5, 1.5, 1.2, 1.5, 5],
+    left, home_col, chat_col, ai_col, login_col, right = st.columns(
+        [5, 1.5, 1.5, 1.5, 1.5, 5],
         gap="small",
         vertical_alignment="center"
     )
@@ -143,9 +142,6 @@ with st.container(key="desktop_nav"):
     with login_col:
         st.page_link(Login, label="Մուտք")
 
-    with register_col:
-        st.page_link(Register, label="Գրանցում")
-
 
 # =================================
 # MOBILE NAVIGATION
@@ -158,9 +154,7 @@ with st.container(key="mobile_nav"):
         st.page_link(Home, label="Գլխավոր էջ")
         st.page_link(Chat, label="AI օգնական")
         st.page_link(Ai, label="Bot օգնական")
-        st.page_link(Login, label="Մուտք")
-        st.page_link(Register, label="Գրանցում")
-
+        st.page_link(Login, label="Մուտք / Գրանցում")
 
 # RUN APPLICATION
 pg.run()
