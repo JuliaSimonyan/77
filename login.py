@@ -465,11 +465,6 @@ div[data-testid="stAlert"] {
     border-radius: 10px !important;
 }
 
-div[data-testid="stAlert"] p {
-    color: #e8f5e9 !important;
-}
-
-
 /* LOGGED IN CARD */
 
 .account-card {
