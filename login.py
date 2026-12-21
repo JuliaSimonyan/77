@@ -260,7 +260,9 @@ html, body, [class*="css"],
 
     color: var(--text);
 }
-
+div[data-testid="stAlert"] p {
+color:#b62c2c !important;
+}
 header[data-testid="stHeader"] {
     background: transparent;
 }
